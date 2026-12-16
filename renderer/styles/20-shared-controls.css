@@ -1,0 +1,777 @@
+.button,
+.form-strip input,
+.table-shell input,
+.rule-field input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-action-secondary-bg);
+  color: var(--color-control-text);
+  outline: none;
+}
+
+/* Product-wide button geometry takes precedence over page and library radii. */
+button,
+[role="button"],
+.import-issue-table .ant-pagination-item {
+  border-radius: var(--radius-button) !important;
+}
+
+.nav-item::before,
+.nav-selection-layer,
+.settings-navigation button::before,
+.employee-view-tab-indicator,
+.theme-segmented-indicator {
+  border-radius: var(--radius-button) !important;
+}
+
+.button {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  gap: 7px;
+  padding: 0 14px;
+  cursor: pointer;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  box-shadow: none;
+  transition:
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    translate var(--motion-lift) var(--motion-lift-ease),
+    scale var(--motion-press) var(--motion-lift-ease);
+}
+
+.button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-action-secondary-hover);
+  box-shadow: inset 0 1px 0 var(--color-border-soft);
+  translate: 0 -1px;
+}
+
+.button:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-selection);
+}
+
+.button > svg,
+.button .icon-button-glyph {
+  flex: 0 0 auto;
+}
+
+.button .icon-button-glyph {
+  transition: transform var(--motion-fast) var(--motion-ease);
+}
+
+.button:hover:not(:disabled) .icon-button-glyph {
+  transform: scale(1.06);
+}
+
+.button:active:not(:disabled) .icon-button-glyph {
+  transform: scale(0.94);
+}
+
+.button:active:not(:disabled) {
+  background: var(--color-action-secondary-pressed);
+  box-shadow: inset 0 1px 2px var(--color-border);
+  translate: 0 0;
+  scale: var(--press-scale);
+  transition-duration: var(--motion-press);
+}
+
+.button.primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-on);
+}
+
+.button.primary:hover:not(:disabled) {
+  border-color: var(--color-action-primary-hover);
+  background: var(--color-action-primary-hover);
+}
+
+.button.primary:active:not(:disabled) {
+  border-color: var(--color-action-primary-pressed);
+  background: var(--color-action-primary-pressed);
+}
+
+.button.quiet,
+.button.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.button.quiet:hover:not(:disabled),
+.button.ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--color-action-secondary-hover);
+  color: var(--color-text);
+}
+
+.button.danger {
+  border-color: var(--color-danger);
+  background: transparent;
+  color: var(--color-danger);
+}
+
+.button.danger:hover:not(:disabled) {
+  background: var(--color-action-danger-hover);
+}
+
+.button.danger:active:not(:disabled) {
+  background: var(--color-action-danger-pressed);
+}
+
+.button.danger-button {
+  border-color: var(--color-action-danger-solid);
+  background: var(--color-action-danger-solid);
+  color: var(--color-action-danger-on);
+}
+
+.button.danger-button:hover:not(:disabled) {
+  border-color: var(--color-action-danger-solid-hover);
+  background: var(--color-action-danger-solid-hover);
+}
+
+.button:disabled,
+.button.primary:disabled,
+.button.danger:disabled,
+.button.danger-button:disabled,
+.button.quiet:disabled,
+.button.ghost:disabled {
+  border-color: var(--color-border-soft);
+  background: var(--color-control-disabled-bg);
+  color: var(--color-control-disabled);
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+.button[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* Inline and icon-sized actions inherit the same press rhythm as primary
+   buttons, so a row of mixed actions reads as one interaction family. The
+   independent translate/scale properties are used instead of transform so
+   Motion-driven elements keep full ownership of their transform channel. */
+:where(.mini-button, .mini-link-button, .panel-action-button, .icon-only-button, .request-decision-action) {
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    translate var(--motion-lift) var(--motion-lift-ease),
+    scale var(--motion-press) var(--motion-lift-ease);
+}
+
+:where(.mini-button, .mini-link-button, .panel-action-button, .icon-only-button, .request-decision-action):hover:not(:disabled) {
+  translate: 0 -1px;
+}
+
+:where(.mini-button, .mini-link-button, .panel-action-button, .icon-only-button, .request-decision-action):active:not(:disabled) {
+  translate: 0 0;
+  scale: var(--press-scale);
+  transition-duration: var(--motion-press);
+}
+
+.glass-select {
+  position: relative;
+  min-width: min(150px, 100%);
+  max-width: 100%;
+}
+
+.glass-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--control-height);
+  gap: 8px;
+  padding: 0 11px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  color: var(--color-control-text);
+  outline: none;
+  box-shadow: none;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
+}
+
+.glass-select-trigger:hover:not(:disabled),
+.glass-select-trigger:focus-visible {
+  border-color: rgba(105, 65, 198, 0.42);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(105, 65, 198, 0.08);
+}
+
+.glass-select-trigger:disabled {
+  cursor: not-allowed;
+  opacity: 0.64;
+}
+
+.glass-select-trigger span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-select-trigger .placeholder {
+  color: #7a8494;
+}
+
+.glass-select-trigger .multi-value {
+  color: var(--color-primary-strong);
+  font-weight: var(--font-weight-bold);
+}
+
+.glass-select-trigger svg {
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+  transition: transform var(--motion-fast) var(--motion-ease), color var(--motion-fast) ease;
+}
+
+.glass-select-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.glass-select-menu {
+  position: fixed;
+  z-index: var(--z-dropdown);
+  max-width: calc(100vw - (var(--dialog-inline-inset) * 2));
+  max-height: min(320px, calc(100dvh - (var(--dialog-block-inset) * 2)));
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid rgba(198, 207, 221, 0.76);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, var(--color-surface), rgba(237, 246, 255, 0.54));
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(22px) saturate(1.22);
+}
+
+.glass-select-search {
+  position: sticky;
+  z-index: 1;
+  top: -6px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  margin: -1px -1px 5px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-border-soft);
+  background: var(--color-surface-glass-strong);
+  color: var(--color-text-muted);
+  backdrop-filter: blur(18px) saturate(1.16);
+}
+
+.glass-select-search input {
+  min-width: 0;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.glass-select-search:focus-within { color: var(--color-primary-strong); }
+.glass-select-options { display: grid; gap: 2px; }
+
+.glass-date-picker {
+  position: relative;
+  min-width: min(148px, 100%);
+  max-width: 100%;
+}
+
+.glass-date-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--control-height);
+  gap: 8px;
+  padding: 0 11px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(239, 235, 255, 0.46));
+  color: var(--color-control-text);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease;
+}
+
+.glass-date-picker-trigger:hover:not(:disabled),
+.glass-date-picker-trigger:focus-visible {
+  border-color: rgba(105, 65, 198, 0.42);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(235, 230, 255, 0.58));
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 10px 22px rgba(105, 65, 198, 0.1);
+}
+
+.glass-date-picker-trigger span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-date-picker-trigger .placeholder {
+  color: #7a8494;
+}
+
+.glass-date-picker-trigger svg {
+  flex: 0 0 auto;
+  color: var(--color-text-muted);
+  transition: color var(--motion-fast) ease;
+}
+
+.glass-date-picker-trigger:disabled,
+.glass-date-picker-clear:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.glass-date-picker-clear {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 27px;
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(226, 232, 240, 0.8);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.glass-date-picker-clear:hover,
+.glass-date-picker-clear:focus-visible {
+  background: rgba(221, 214, 254, 0.9);
+  color: var(--color-primary-strong);
+  outline: 2px solid rgba(88, 80, 236, 0.24);
+  outline-offset: 1px;
+}
+
+.glass-date-picker-menu {
+  position: fixed;
+  z-index: var(--z-dropdown);
+  width: min(312px, calc(100vw - (var(--dialog-inline-inset) * 2)));
+  max-width: calc(100vw - (var(--dialog-inline-inset) * 2));
+  padding: 10px;
+  border: 1px solid rgba(198, 207, 221, 0.76);
+  border-radius: var(--radius-2xl);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(232, 242, 255, 0.68));
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px) saturate(1.22);
+}
+
+.glass-date-picker-heading {
+  display: grid;
+  grid-template-columns: var(--control-height-sm) minmax(0, 1fr) var(--control-height-sm);
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.glass-date-picker-title {
+  min-width: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+}
+
+.glass-date-picker-icon {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 15px;
+  min-width: 15px;
+  overflow: visible;
+  white-space: normal;
+  transform-origin: center;
+}
+
+.glass-date-picker-title strong {
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.glass-date-picker-title:hover,
+.glass-date-picker-title:focus-visible {
+  background: rgba(232, 242, 255, 0.9);
+  outline: 2px solid rgba(88, 80, 236, 0.2);
+  outline-offset: 1px;
+}
+
+.glass-date-picker-nav {
+  display: grid;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease, transform var(--motion-fast) var(--motion-ease);
+}
+
+.glass-date-picker-nav:hover,
+.glass-date-picker-nav:focus-visible {
+  background: rgba(232, 242, 255, 0.9);
+  outline: 2px solid rgba(88, 80, 236, 0.2);
+  outline-offset: 1px;
+}
+
+.glass-date-picker-jump {
+  display: grid;
+  gap: 10px;
+}
+
+.glass-date-picker-year-control {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.glass-date-picker-year-stepper {
+  grid-template-columns: minmax(0, 1fr) 22px;
+  min-width: 0;
+  min-height: 30px;
+  border-radius: var(--radius-md);
+  background: var(--color-control-bg);
+}
+
+.glass-date-picker-year-stepper > input[type="number"] {
+  padding: 0 4px;
+  color: var(--color-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.glass-date-picker-today {
+  min-height: 30px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: rgba(232, 242, 255, 0.68);
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.glass-date-picker-today:hover,
+.glass-date-picker-today:focus-visible {
+  background: rgba(221, 214, 254, 0.9);
+  outline: 2px solid rgba(88, 80, 236, 0.24);
+  outline-offset: 1px;
+}
+
+.glass-date-picker-months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.glass-date-picker-months button {
+  min-height: 32px;
+  padding: 0 5px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.38);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+
+.glass-date-picker-months button:hover,
+.glass-date-picker-months button:focus-visible {
+  border-color: rgba(105, 65, 198, 0.34);
+  background: rgba(232, 242, 255, 0.86);
+  outline: none;
+}
+
+.glass-date-picker-months button.active {
+  border-color: rgba(88, 80, 236, 0.48);
+  background: rgba(221, 214, 254, 0.82);
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.glass-date-picker-weekdays,
+.glass-date-picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.glass-date-picker-weekdays {
+  margin-bottom: 3px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.glass-date-picker-day {
+  display: grid;
+  width: 100%;
+  min-height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  transition: border-color var(--motion-fast) ease, background-color var(--motion-fast) ease, color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+
+.glass-date-picker-day:hover,
+.glass-date-picker-day:focus-visible {
+  border-color: rgba(105, 65, 198, 0.34);
+  background: rgba(232, 242, 255, 0.86);
+  outline: none;
+}
+
+.glass-date-picker-day.today {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.glass-date-picker-day.selected {
+  border-color: rgba(88, 80, 236, 0.48);
+  background: var(--color-primary);
+  color: white;
+  font-weight: 700;
+}
+
+.glass-date-picker-day.in-range:not(.selected) {
+  border-color: transparent;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.glass-date-picker-help {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.glass-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 34px;
+  gap: 10px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: #293140;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+  transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+
+.glass-option span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.glass-option:hover,
+.glass-option.selected {
+  background: var(--color-surface-hover);
+  color: var(--color-primary-strong);
+}
+
+.glass-option.empty {
+  justify-content: center;
+  color: var(--color-text-subtle);
+  cursor: default;
+}
+
+.glass-bulk-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: var(--control-height-sm);
+  margin-top: 5px;
+  padding: 4px 8px 2px;
+  border: 0;
+  border-top: 1px solid rgba(224, 230, 240, 0.7);
+  background: transparent;
+  color: #7a8494;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+
+.glass-bulk-option:hover {
+  color: var(--color-text-secondary);
+}
+
+.glass-option.active,
+.glass-bulk-option.active {
+  background: var(--color-surface-selected);
+  color: var(--color-primary-strong);
+}
+
+.multi-check {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(172, 185, 206, 0.82);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.multi-check.checked {
+  border-color: rgba(22, 119, 255, 0.4);
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.panel,
+.metric-card,
+.export-stage,
+.form-strip {
+  border: 1px solid var(--color-glass-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface-strong);
+  box-shadow: var(--surface-highlight), var(--shadow-raised);
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--surface-gap);
+  margin-top: 18px;
+}
+
+.metric-card {
+  position: relative;
+  min-height: 120px;
+  padding: var(--surface-padding);
+  overflow: hidden;
+}
+
+.metric-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: var(--radius-lg);
+  background: #eaf4ff;
+  color: var(--color-primary);
+}
+
+.metric-card span,
+.metric-card em,
+.metric-card strong {
+  position: relative;
+  z-index: var(--z-base);
+  display: block;
+}
+
+.metric-card span {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.metric-card strong {
+  margin-top: 4px;
+  color: var(--color-text);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.metric-card em {
+  margin-top: 8px;
+  color: var(--color-text-subtle);
+  font-size: 12px;
+  font-style: normal;
+}
+
+/* macOS-style focus: text fields get a translucent halo instead of a hard
+   outline band. Checkboxes, radios and buttons keep the crisp outline because a
+   halo around a 16px control reads as blur. */
+input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
+input[type="number"]:focus-visible,
+input[type="date"]:focus-visible,
+input[type="email"]:focus-visible,
+input:not([type]):focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-selection);
+}
+
+/* Table checkboxes sit inside a shell that resets outlines for typing comfort;
+   keyboard focus still needs a visible ring, so it comes back here with enough
+   specificity to beat `.table-shell input`. */
+.table-shell input[type="checkbox"]:focus-visible,
+.table-shell input[type="radio"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

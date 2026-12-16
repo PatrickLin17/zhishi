@@ -1,0 +1,452 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #f6f7fb;
+  --color-surface: rgba(255, 255, 255, 0.92);
+  --color-surface-strong: #ffffff;
+  --color-surface-muted: #f8f9fc;
+  --color-surface-glass: rgba(255, 255, 255, 0.94);
+  --color-surface-glass-strong: rgba(255, 255, 255, 0.98);
+  /* macOS-style material split: the sidebar sits one step darker and cooler
+     than the content pane, so the two read as different layers instead of one
+     white sheet with a gap in the middle. */
+  --shell-sidebar-surface: rgba(237, 239, 246, 0.94);
+  --color-surface-raised: #ffffff;
+  --color-surface-inset: #f2f4f7;
+  --color-surface-hover: #f5f3ff;
+  --color-surface-selected: #eeebff;
+  --color-text: #111827;
+  --color-text-secondary: #475467;
+  --color-text-muted: #667085;
+  --color-text-subtle: #6d7684;
+  --color-control-text: var(--color-text);
+  --color-control-disabled: #7c8594;
+  --color-control-bg: #ffffff;
+  --color-control-hover: #f7f8fb;
+  --color-control-disabled-bg: #f3f4f6;
+  --color-action-secondary-bg: #ffffff;
+  --color-action-secondary-hover: #f7f5fb;
+  --color-action-secondary-pressed: #f0ecf7;
+  --color-action-primary-hover: #5d35b4;
+  --color-action-primary-pressed: #5132a6;
+  --color-action-danger-hover: #fff1f2;
+  --color-action-danger-pressed: #ffe4e6;
+  --color-action-danger-solid: #b83240;
+  --color-action-danger-solid-hover: #a72c39;
+  --color-action-danger-on: #ffffff;
+  --color-border: #d7dae4;
+  --color-border-soft: #e4e6ef;
+  --color-glass-border: #d9dce7;
+  --color-primary: #6941c6;
+  --color-primary-strong: #5132a6;
+  --color-primary-soft: #f0ebff;
+  --color-primary-on: #ffffff;
+  --color-success: #12803a;
+  --color-success-soft: #e8f7ee;
+  --color-warning: #a86a00;
+  --color-warning-soft: #fff8e8;
+  --color-danger: #d70015;
+  --color-danger-soft: #fff1f2;
+  --color-info: #087f9b;
+  --color-info-soft: #e8fbff;
+  --color-focus-ring: rgba(105, 65, 198, 0.9);
+  --color-backdrop: rgba(17, 24, 39, 0.34);
+  --color-table-header: #f6f9ff;
+  --color-table-row: rgba(255, 255, 255, 0.36);
+  --color-table-row-alt: rgba(246, 249, 255, 0.54);
+  --color-table-hover: rgba(244, 240, 255, 0.62);
+  --color-selection: rgba(105, 65, 198, 0.18);
+  --color-matrix-band: rgba(105, 65, 198, 0.055);
+  --color-matrix-band-strong: rgba(105, 65, 198, 0.085);
+  --page-workbench-background:
+    linear-gradient(180deg, #fbfbfd 0%, #f3f4f8 100%);
+  --color-nav-active-text: var(--color-primary-strong);
+  --nav-hover-background:
+    radial-gradient(120% 130% at 18% 0%, rgba(234, 229, 255, 0.76), rgba(232, 242, 255, 0.56) 56%, rgba(250, 239, 255, 0.66));
+  --nav-hover-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76);
+  --nav-selection-background:
+    radial-gradient(110% 120% at 8% 0%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(102deg, rgba(234, 226, 255, 0.94), rgba(226, 234, 255, 0.88) 52%, rgba(240, 226, 251, 0.9));
+  --nav-selection-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 5px 13px rgba(104, 82, 194, 0.1),
+    0 1px 2px rgba(94, 72, 176, 0.05);
+  --scrollbar-overlay-thumb: rgba(87, 101, 123, 0.54);
+  --scrollbar-overlay-thumb-hover: rgba(67, 79, 98, 0.7);
+  --scrollbar-overlay-thumb-active: rgba(50, 61, 78, 0.82);
+  --scrollbar-overlay-fade-in-duration: 360ms;
+  --scrollbar-overlay-fade-out-duration: 900ms;
+  --scrollbar-overlay-fade-in-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --scrollbar-overlay-fade-out-ease: cubic-bezier(0.45, 0, 0.25, 1);
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 10px;
+  --space-5: 12px;
+  --space-6: 14px;
+  --space-7: 18px;
+  --space-8: 24px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-button: 20px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-panel: 18px;
+  --radius-shell: 22px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 3px 10px rgba(44, 62, 92, 0.05);
+  --shadow-md: 0 6px 18px rgba(44, 62, 92, 0.07);
+  --shadow-lg: 0 10px 28px rgba(44, 62, 92, 0.1);
+  --shadow-overlay: 0 24px 64px rgba(17, 24, 39, 0.22);
+  /* Layered elevation: a hairline contact shadow, a short ambient shadow and a
+     wide soft penumbra. Cards read as slightly lifted instead of outlined. */
+  --shadow-raised: 0 1px 1px rgba(31, 45, 68, 0.04), 0 3px 8px rgba(31, 45, 68, 0.05), 0 14px 30px -18px rgba(31, 45, 68, 0.28);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.66);
+  /* Shadow cast by a sticky table header once rows slide underneath it. */
+  --shadow-sticky-header: 0 6px 10px -6px rgba(31, 45, 68, 0.35);
+  --press-scale: 0.986;
+  --font-size-xs: 12px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 15px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 28px;
+  --line-height-tight: 1.2;
+  --line-height-compact: 1.35;
+  --line-height-body: 1.5;
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --control-height-sm: 32px;
+  --control-height: 36px;
+  --control-height-lg: 40px;
+  --motion-fast: 160ms;
+  --motion-normal: 180ms;
+  --motion-slow: 200ms;
+  --motion-entry: 160ms;
+  --motion-page-header: 263ms;
+  --motion-page-content: 250ms;
+  --motion-page-exit: 180ms;
+  --motion-page-content-delay: 42ms;
+  --motion-stagger: 0ms;
+  --motion-press: 140ms;
+  --motion-panel: 360ms;
+  --motion-theme: 520ms;
+  --motion-theme-ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-switch: 280ms;
+  --motion-switch-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  /* Shared lift/press rhythm for pointer feedback: slow enough to read as a
+     deliberate response, short enough to stay out of the way of repeated clicks. */
+  --motion-lift: 190ms;
+  --motion-lift-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shell-sidebar-width: 280px;
+  --shell-gap: 16px;
+  --shell-padding: 16px;
+  --page-padding-x: 28px;
+  --page-padding-y: 24px;
+  --surface-padding: 18px;
+  --surface-padding-compact: 12px;
+  --surface-gap: 16px;
+  --page-content-max: 1600px;
+  --dialog-inline-inset: 28px;
+  --dialog-block-inset: 28px;
+  --dialog-max-width: 1120px;
+  --drawer-inline-inset: 16px;
+  --drawer-block-start: 84px;
+  --drawer-block-end: 16px;
+  --drawer-width: 420px;
+  --drawer-max-height: calc(100dvh - var(--drawer-block-start) - var(--drawer-block-end));
+  --table-min-column-width: 92px;
+  --glass-blur: 20px;
+  --table-cell-padding-y: 10px;
+  --table-cell-padding-x: 12px;
+  --table-input-height: 32px;
+  --table-header-bg: #f6f9ff;
+  --table-row-bg: rgba(255, 255, 255, 0.36);
+  --table-row-alt-bg: rgba(246, 249, 255, 0.54);
+  --z-base: 1;
+  --z-sticky: 2;
+  --z-popover: 50;
+  --z-dropdown: 1000;
+  --z-overlay: 20;
+  --z-toast: 30;
+
+  color: var(--color-text);
+  background: var(--color-bg);
+  --font-family-sans:
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    "Segoe UI Variable Text",
+    "Segoe UI",
+    sans-serif;
+  --font-family-mono: var(--font-family-sans);
+  font-family: var(--font-family-sans);
+  font-synthesis: none;
+  text-rendering: auto;
+  -webkit-font-smoothing: auto;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #151719;
+  --color-surface: rgba(29, 32, 35, 0.94);
+  --color-surface-strong: #202326;
+  --color-surface-muted: #25282c;
+  --color-surface-glass: rgba(29, 32, 35, 0.94);
+  --color-surface-glass-strong: rgba(35, 38, 41, 0.98);
+  --shell-sidebar-surface: rgba(21, 23, 26, 0.97);
+  --color-surface-raised: #25282c;
+  --color-surface-inset: #191b1e;
+  --color-surface-hover: #302b36;
+  --color-surface-selected: #3a3148;
+  --color-text: #f2f4f5;
+  --color-text-secondary: #c7ccd1;
+  --color-text-muted: #a7afb6;
+  --color-text-subtle: #89939c;
+  --color-control-text: #edf0f1;
+  --color-control-disabled: #848d94;
+  --color-control-bg: #222529;
+  --color-control-hover: #2a2e32;
+  --color-control-disabled-bg: #1b1e21;
+  --color-action-secondary-bg: #222529;
+  --color-action-secondary-hover: #2d2932;
+  --color-action-secondary-pressed: #372f40;
+  --color-action-primary-hover: #c4abf7;
+  --color-action-primary-pressed: #aa8de6;
+  --color-action-danger-hover: #3f2529;
+  --color-action-danger-pressed: #4a292e;
+  --color-action-danger-solid: #d96b74;
+  --color-action-danger-solid-hover: #e27d85;
+  --color-action-danger-on: #211316;
+  --color-border: rgba(213, 220, 224, 0.27);
+  --color-border-soft: rgba(213, 220, 224, 0.16);
+  --color-glass-border: rgba(213, 220, 224, 0.2);
+  --color-primary: #b69af4;
+  --color-primary-strong: #d0bcff;
+  --color-primary-soft: #382d50;
+  --color-primary-on: #1b1228;
+  --color-success: #78d49c;
+  --color-success-soft: #203b2c;
+  --color-warning: #efc56d;
+  --color-warning-soft: #44371f;
+  --color-danger: #ff8a91;
+  --color-danger-soft: #48282c;
+  --color-info: #78c4d2;
+  --color-info-soft: #203b40;
+  --color-focus-ring: rgba(182, 154, 244, 0.92);
+  --color-backdrop: rgba(3, 5, 6, 0.68);
+  --color-table-header: #25292d;
+  --color-table-row: rgba(32, 35, 38, 0.86);
+  --color-table-row-alt: rgba(38, 42, 45, 0.88);
+  --color-table-hover: rgba(63, 52, 78, 0.86);
+  --color-selection: rgba(182, 154, 244, 0.24);
+  --color-matrix-band: rgba(182, 154, 244, 0.09);
+  --color-matrix-band-strong: rgba(182, 154, 244, 0.14);
+  --page-workbench-background: var(--color-bg);
+  --color-nav-active-text: #f7f2ff;
+  --nav-hover-background:
+    radial-gradient(115% 135% at 14% 0%, rgba(225, 205, 255, 0.28), rgba(225, 205, 255, 0) 58%),
+    linear-gradient(102deg, rgba(116, 78, 150, 0.54), rgba(83, 58, 108, 0.52) 72%, rgba(111, 59, 95, 0.46));
+  --nav-hover-shadow: inset 0 1px 0 rgba(245, 232, 255, 0.2);
+  --nav-selection-background: rgba(182, 154, 244, 0.18);
+  --nav-selection-shadow:
+    inset 0 1px 0 rgba(250, 238, 255, 0.24),
+    0 5px 13px rgba(17, 8, 28, 0.24),
+    0 1px 2px rgba(231, 113, 180, 0.08);
+  --scrollbar-overlay-thumb: rgba(188, 200, 203, 0.46);
+  --scrollbar-overlay-thumb-hover: rgba(210, 220, 222, 0.62);
+  --scrollbar-overlay-thumb-active: rgba(229, 236, 237, 0.76);
+  --shadow-sm: 0 3px 10px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 7px 20px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.3);
+  --shadow-overlay: 0 28px 72px rgba(0, 0, 0, 0.48);
+  --shadow-raised: 0 1px 1px rgba(0, 0, 0, 0.32), 0 4px 10px rgba(0, 0, 0, 0.28), 0 18px 34px -20px rgba(0, 0, 0, 0.62);
+  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-sticky-header: 0 6px 10px -6px rgba(0, 0, 0, 0.6);
+  --table-header-bg: var(--color-table-header);
+  --table-row-bg: var(--color-table-row);
+  --table-row-alt-bg: var(--color-table-row-alt);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-color: transparent transparent;
+  scrollbar-width: auto;
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+.scrollbar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-sticky) + 1);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--scrollbar-overlay-fade-out-duration) var(--scrollbar-overlay-fade-out-ease);
+  will-change: opacity, transform;
+}
+
+.scrollbar-overlay.is-visible {
+  opacity: 0.96;
+  transition-duration: var(--scrollbar-overlay-fade-in-duration);
+  transition-timing-function: var(--scrollbar-overlay-fade-in-ease);
+}
+
+.scrollbar-overlay-thumb {
+  position: absolute;
+  inset: 0 auto auto 0;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: inherit;
+  background: var(--scrollbar-overlay-thumb);
+  box-shadow: 0 1px 3px rgba(31, 41, 55, 0.14);
+  cursor: default;
+  pointer-events: none;
+  transition: background-color 180ms ease, box-shadow 180ms ease;
+  will-change: transform;
+}
+
+.scrollbar-overlay.is-visible .scrollbar-overlay-thumb {
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.scrollbar-overlay-thumb:hover {
+  background: var(--scrollbar-overlay-thumb-hover);
+}
+
+.scrollbar-overlay-thumb:active {
+  cursor: grabbing;
+  background: var(--scrollbar-overlay-thumb-active);
+  box-shadow: 0 1px 4px rgba(31, 41, 55, 0.2);
+}
+
+.scrollbar-overlay-horizontal .scrollbar-overlay-thumb {
+  inset: auto auto 0 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg);
+}
+
+body {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Keep native inline emphasis and <small> inside the shared type scale.
+   Without these, <strong> nested in a bold table header resolves to 900 and
+   <small> drops to 0.8em (9.6px at a 12px parent), which breaks both weight
+   and minimum-size consistency on dense pages. */
+strong,
+b {
+  font-weight: var(--font-weight-bold);
+}
+
+small {
+  font-size: var(--font-size-sm);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="option"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Screen-reader-only text: keeps status copy in the accessibility tree while the
+   visible placeholder is a skeleton. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 2200px) {
+  :root {
+    --shell-sidebar-width: 252px;
+    --page-padding-x: 16px;
+    --page-padding-y: 16px;
+  }
+}
+
+@media (max-width: 1600px) {
+  :root {
+    --shell-sidebar-width: 216px;
+    --shell-gap: 14px;
+    --shell-padding: 14px;
+    --page-padding-x: 20px;
+    --page-padding-y: 18px;
+    --surface-padding: 16px;
+    --surface-gap: 14px;
+    --dialog-inline-inset: 20px;
+    --dialog-block-inset: 20px;
+    --table-cell-padding-y: 8px;
+    --table-cell-padding-x: 10px;
+  }
+}
+
+@media (max-width: 1440px) {
+  :root {
+    --shell-sidebar-width: 192px;
+    --shell-gap: 12px;
+    --shell-padding: 12px;
+    --page-padding-x: 16px;
+    --page-padding-y: 14px;
+    --surface-padding: 14px;
+    --surface-padding-compact: 10px;
+    --surface-gap: 12px;
+    --dialog-inline-inset: 16px;
+    --dialog-block-inset: 16px;
+    --drawer-inline-inset: 12px;
+    --drawer-block-start: 76px;
+    --drawer-block-end: 12px;
+    --drawer-width: min(420px, calc(100vw - 24px));
+    --drawer-max-height: calc(100dvh - var(--drawer-block-start) - var(--drawer-block-end));
+    --control-height: 34px;
+    --table-cell-padding-y: 7px;
+    --table-cell-padding-x: 8px;
+  }
+}

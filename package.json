@@ -1,0 +1,44 @@
+{
+  "name": "local-scheduler",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "electron:dev": "set VITE_DEV_SERVER_URL=http://127.0.0.1:5173&& electron .",
+    "desktop": "concurrently -k \"npm.cmd run dev\" \"wait-on http://127.0.0.1:5173 && npm.cmd run electron:dev\"",
+    "build": "tsc --noEmit && vite build --configLoader runner",
+    "check:sidecar": "node scripts/sidecar-smoke.mjs",
+    "check:runtime-launch": "node scripts/runtime-launch-check.cjs",
+    "package:win": ".\\.venv\\Scripts\\python.exe scripts/package_local_scheduler.py --project-root . --keep-unpacked",
+    "check:renderer-styles": "node scripts/renderer-style-contract-check.mjs",
+    "check:renderer-layout": "node scripts/renderer-style-contract-check.mjs && node scripts/renderer-layout-contract-check.mjs",
+    "check:personal-cpd": "node scripts/personal-cpd-gesture-check.mjs",
+    "check:settings-backup": "node scripts/settings-backup-contract-check.mjs",
+    "check:navigation-performance": "node scripts/navigation-performance-contract-check.mjs",
+    "check:code-health": ".\\.venv\\Scripts\\python.exe scripts/code_health_report.py --report tmp/code_health/code_health_report.json",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@vitejs/plugin-react": "^5.1.2",
+    "antd": "6.6.8",
+    "autoprefixer": "^10.4.22",
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.7",
+    "motion": "^12.23.12",
+    "postcss": "^8.5.6",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tailwindcss": "^3.4.19",
+    "vite": "^7.3.0",
+    "wait-on": "^9.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

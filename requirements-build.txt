@@ -1,0 +1,4 @@
+-r requirements.txt
+pyinstaller==6.20.0
+# Build-time XLS fixture writer only; it is not included in the runtime.
+xlwt==1.3.0

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "size_thresholds": {
+    ".py": 800,
+    ".ts": 800,
+    ".tsx": 800,
+    ".js": 800,
+    ".mjs": 800,
+    ".cjs": 800,
+    ".css": 1200,
+    "scripts": 1000,
+    "tests": 1000
+  },
+  "oversized_files": [
+    {
+      "path": "renderer/pages/CycleDemandPage.tsx",
+      "reason": "Cohesive cycle-demand workbench; data loading is already delegated and no non-size hotspot was measured."
+    },
+    {
+      "path": "renderer/pages/EmployeePage.tsx",
+      "reason": "Cohesive employee workbench with local edit and gesture state; no non-size hotspot was measured."
+    },
+    {
+      "path": "renderer/pages/PositionCpdPage.tsx",
+      "reason": "Cohesive position and productivity workbench; active-only loading and listener ownership are already contracted."
+    },
+    {
+      "path": "renderer/pages/SchedulePage.tsx",
+      "reason": "Stable schedule-workbench composition facade; primary data and domain panels are already delegated and navigation contracts cover it."
+    },
+    {
+      "path": "renderer/styles/30-overview-and-people-pages.css",
+      "reason": "Ordered domain stylesheet retained as one cascade band after the verified ten-file stylesheet split."
+    },
+    {
+      "path": "renderer/styles/40-cycle-demand-and-staffing.css",
+      "reason": "Ordered cycle-demand and staffing cascade band; selector order is protected by the style contract."
+    },
+    {
+      "path": "renderer/styles/50-schedule-workflows.css",
+      "reason": "Ordered schedule-workflow cascade band; further movement requires selector and native-layout evidence."
+    },
+    {
+      "path": "renderer/styles/51-schedule-candidates-and-publication.css",
+      "reason": "Ordered schedule candidate, publication, and review-workbench cascade band; selector order is protected by the renderer style contract."
+    },
+    {
+      "path": "renderer/styles/60-attendance-and-data-workflows.css",
+      "reason": "Ordered attendance and data-workflow cascade band; further movement requires selector and native-layout evidence."
+    },
+    {
+      "path": "renderer/styles/70-feedback-and-tables.css",
+      "reason": "Shared feedback and dense-table cascade band whose order is covered by renderer style contracts."
+    },
+    {
+      "path": "renderer/styles/80-review-settings-and-fairness.css",
+      "reason": "Ordered review, settings, and fairness cascade band; no non-size hotspot was measured."
+    },
+    {
+      "path": "renderer/styles/90-duty-roster-and-final-overrides.css",
+      "reason": "Ordered duty-roster and final-override cascade band that must stay last before the theme boundary; selector order and specificity are protected by renderer style contracts."
+    },
+    {
+      "path": "renderer/styles/95-theme.css",
+      "reason": "Single final light/dark theme boundary for all shared and page-local surfaces; selector order is protected by renderer style contracts."
+    },
+    {
+      "path": "renderer/types.ts",
+      "reason": "Shared compile-time API contract registry used across renderer domains; it contains no runtime orchestration."
+    },
+    {
+      "path": "src/local_scheduler/db/database.py",
+      "reason": "Stable database bootstrap and ordered legacy migration history; splitting would obscure migration order without changing runtime ownership."
+    },
+    {
+      "path": "src/local_scheduler/repositories/schedule_fairness_repository.py",
+      "reason": "Single fairness and rest-debt persistence domain with shared transaction ordering."
+    },
+    {
+      "path": "src/local_scheduler/services/attendance_service.py",
+      "reason": "Single attendance-exception workflow with shared validation, diff, and export contract data."
+    },
+    {
+      "path": "src/local_scheduler/services/schedule_candidate_batch_service.py",
+      "reason": "Single candidate-batch lifecycle coordinator; worker and repository responsibilities already remain external."
+    },
+    {
+      "path": "src/local_scheduler/services/schedule_edit_service.py",
+      "reason": "Single schedule-edit domain covering manual changes and protected version writes under one transaction contract."
+    },
+    {
+      "path": "src/local_scheduler/services/schedule_preflight_service.py",
+      "reason": "Single preflight diagnostic domain; checks share one loaded scheduling context and must retain result ordering."
+    },
+    {
+      "path": "src/local_scheduler/services/schedule_score_service.py",
+      "reason": "Single scorecard domain whose metrics and explanations share one frozen rule and version context."
+    },
+    {
+      "path": "src/local_scheduler/services/schedule_service.py",
+      "reason": "Stable public scheduling facade; focused publication, adjustment, version, fairness, request, edit, candidate, conflict, preflight, and validation collaborators are already split."
+    },
+    {
+      "path": "src/local_scheduler/services/schedule_version_service.py",
+      "reason": "Single version snapshot, compare, rollback, and guard domain with coupled atomicity requirements."
+    },
+    {
+      "path": "renderer/components/tables/MatrixTable.tsx",
+      "reason": "Single dense schedule matrix renderer; cell metadata, request hints, range selection, keyboard and shift-drag gestures must share one scroll container and target geometry. No non-size hotspot was measured."
+    },
+    {
+      "path": "renderer/pages/OverviewPage.tsx",
+      "reason": "Read-only home workspace composing cycle progress, the next action and official execution from existing server summaries; splitting would duplicate identity checks, focus handling and session restoration."
+    },
+    {
+      "path": "renderer/styles/10-shell-and-navigation.css",
+      "reason": "Ordered shell, workspace tabs, cycle navigator and first-run tour cascade band; selector order and page-transition motion are protected by the renderer style contract."
+    },
+    {
+      "path": "renderer/styles/61-import-export-and-table-entry.css",
+      "reason": "Ordered import/export and table-entry cascade band; the export center and request-template layouts share one utility layer and selector order is protected by the renderer style contract."
+    }
+  ],
+  "dependency_cycles": [],
+  "duplicate_blocks": [],
+  "unused_exports": []
+}

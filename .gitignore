@@ -1,0 +1,56 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local/runtime data
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+*.db-journal
+*.sqlite-journal
+
+# Generated build artifacts
+build/
+dist/
+*.egg-info/
+
+# Temporary verification outputs
+tmp/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+app-dist/
+.vite/
+
+# Logs and local editor files
+*.log
+.env
+.env.*
+.idea/
+.vscode/
+
+# OS files
+Thumbs.db
+Desktop.ini
+
+# Local AI collaboration instructions and settings
+.codex/
+.agents/
+.claude/
+.cursor/
+.gemini/
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.windsurfrules
+.github/copilot-instructions.md
+docs/CODEX_CHANGE_PLAYBOOK.md

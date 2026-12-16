@@ -1,0 +1,40 @@
+Electron 39.8.10 for Windows x64
+https://github.com/electron/electron/tree/v39.8.10
+https://github.com/electron/electron/blob/v39.8.10/DEPS
+https://github.com/electron/electron/tree/v39.8.10/patches
+
+The Windows archive retains Electron's LICENSE and LICENSES.chromium.html
+at its top level. The latter includes notices for Chromium, Node.js, FFmpeg
+and other dependencies. This file supplements those notices.
+
+Upstream source references for this Electron version:
+Chromium 142.0.7444.265
+https://chromium.googlesource.com/chromium/src/+/refs/tags/142.0.7444.265/
+Node.js v22.22.1
+https://github.com/nodejs/node/tree/v22.22.1
+Chromium's FFmpeg revision (see Chromium DEPS, plus Electron patches)
+https://chromium.googlesource.com/chromium/third_party/ffmpeg/+/9e751092c9498b84bbb77e2e0689ef9f50fe608f/
+https://ffmpeg.org/legal.html
+
+Electron license
+Copyright (c) Electron contributors
+Copyright (c) 2013-2020 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

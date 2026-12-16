@@ -1,0 +1,13 @@
+@import "./styles/00-foundations.css";
+@import "./styles/10-shell-and-navigation.css";
+@import "./styles/20-shared-controls.css";
+@import "./styles/30-overview-and-people-pages.css";
+@import "./styles/40-cycle-demand-and-staffing.css";
+@import "./styles/50-schedule-workflows.css";
+@import "./styles/51-schedule-candidates-and-publication.css";
+@import "./styles/60-attendance-and-data-workflows.css";
+@import "./styles/61-import-export-and-table-entry.css";
+@import "./styles/70-feedback-and-tables.css";
+@import "./styles/80-review-settings-and-fairness.css";
+@import "./styles/90-duty-roster-and-final-overrides.css";
+@import "./styles/95-theme.css";

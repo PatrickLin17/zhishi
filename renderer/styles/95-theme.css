@@ -1,0 +1,1855 @@
+/* Theme changes only color, material, and elevation. Existing layout and local motion remain owned upstream. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-transitioning="true"],
+:root[data-theme-transitioning="true"] body,
+:root[data-theme-transitioning="true"] #root,
+:root[data-theme-transitioning="true"] .app-shell,
+:root[data-theme-transitioning="true"] .sidebar,
+:root[data-theme-transitioning="true"] .content-shell,
+:root[data-theme-transitioning="true"] .top-bar,
+:root[data-theme-transitioning="true"] .page,
+:root[data-theme-transitioning="true"] .panel,
+:root[data-theme-transitioning="true"] input,
+:root[data-theme-transitioning="true"] textarea,
+:root[data-theme-transitioning="true"] select,
+:root[data-theme-transitioning="true"] button,
+:root[data-theme-transitioning="true"] th,
+:root[data-theme-transitioning="true"] td {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke;
+  transition-duration: var(--motion-theme);
+  transition-timing-function: var(--motion-theme-ease);
+}
+
+:root[data-theme="dark"] {
+  --surface-wash: var(--color-surface-raised);
+  --surface-wash-strong: var(--color-surface-muted);
+  --shadow-surface: var(--shadow-sm);
+  --duty-surface: var(--color-surface-raised);
+  --duty-surface-strong: var(--color-surface-muted);
+  --duty-line: var(--color-border-soft);
+  --duty-muted: var(--color-text-muted);
+  --duty-text: var(--color-text);
+  --duty-accent: var(--color-primary-strong);
+  --duty-accent-soft: var(--color-primary-soft);
+  --duty-success: var(--color-success);
+  --duty-warning: var(--color-warning);
+}
+
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] #root,
+:root[data-theme="dark"] .app-shell,
+:root[data-theme="dark"] .content-shell,
+:root[data-theme="dark"] .page,
+:root[data-theme="dark"] .page-transition {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .sidebar,
+:root[data-theme="dark"] .top-bar,
+:root[data-theme="dark"] .content-shell,
+:root[data-theme="dark"] .page-header,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .metric-card,
+:root[data-theme="dark"] .export-stage,
+:root[data-theme="dark"] .form-strip,
+:root[data-theme="dark"] .rule-board,
+:root[data-theme="dark"] .filter-panel,
+:root[data-theme="dark"] .cycle-current-card,
+:root[data-theme="dark"] .schedule-command-bar,
+:root[data-theme="dark"] .schedule-version-actions,
+:root[data-theme="dark"] .conflict-focus-card,
+:root[data-theme="dark"] .conflict-group-panel,
+:root[data-theme="dark"] .export-flow-card,
+:root[data-theme="dark"] .export-result-panel,
+:root[data-theme="dark"] .duty-roster-start,
+:root[data-theme="dark"] .duty-roster-plan-toolbar,
+:root[data-theme="dark"] .duty-roster-config-panel,
+:root[data-theme="dark"] .duty-roster-display-controls,
+:root[data-theme="dark"] .duty-roster-matrix-panel,
+:root[data-theme="dark"] .duty-roster-stats,
+:root[data-theme="dark"] .settings-navigation,
+:root[data-theme="dark"] .settings-active-surface > .panel {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme="dark"] .brand-mark,
+:root[data-theme="dark"] .brand-logo,
+:root[data-theme="dark"] .page-icon,
+:root[data-theme="dark"] .metric-icon {
+  border-color: var(--color-border-soft);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .nav-item,
+:root[data-theme="dark"] .settings-navigation button,
+:root[data-theme="dark"] .top-bar label,
+:root[data-theme="dark"] .page-subtitle,
+:root[data-theme="dark"] .panel-description {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .nav-item:hover,
+:root[data-theme="dark"] .nav-item.active {
+  background: transparent;
+  color: var(--color-nav-active-text);
+}
+
+:root[data-theme="dark"] .settings-navigation button:hover,
+:root[data-theme="dark"] .settings-navigation button.active {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .nav-item::before {
+  background: var(--nav-hover-background);
+  box-shadow: var(--nav-hover-shadow);
+}
+
+:root[data-theme="dark"] .nav-selection-layer {
+  background: var(--nav-selection-background);
+  box-shadow: var(--nav-selection-shadow);
+}
+
+:root[data-theme="dark"] .employee-view-tabs,
+:root[data-theme="dark"] .employee-search-control {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .employee-view-tab-indicator {
+  background: var(--color-surface-selected);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme="dark"] .employee-search-control input {
+  background: transparent;
+}
+
+:root[data-theme="dark"] .employee-section-personal-cpd > .panel,
+:root[data-theme="dark"] .personal-cpd-groups {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme="dark"] .personal-cpd-group {
+  border-color: var(--color-border-soft);
+  background: var(--color-table-row);
+}
+
+:root[data-theme="dark"] .personal-cpd-group:nth-child(even) {
+  background: var(--color-table-row-alt);
+}
+
+:root[data-theme="dark"] .personal-cpd-identity,
+:root[data-theme="dark"] .personal-cpd-position + .personal-cpd-position {
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .personal-cpd-position-selected {
+  background: var(--color-surface-selected);
+}
+
+:root[data-theme="dark"] .personal-cpd-mode {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+}
+
+:root[data-theme="dark"] .personal-cpd-mode button {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .personal-cpd-mode button > span {
+  background: var(--color-surface-selected);
+  box-shadow: inset 0 0 0 1px var(--color-selection);
+}
+
+:root[data-theme="dark"] .personal-cpd-mode button.active {
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .personal-cpd-selection-trigger,
+:root[data-theme="dark"] .personal-cpd-selection-actions button,
+:root[data-theme="dark"] .personal-cpd-notes-toggle {
+  border-color: var(--color-border);
+  background: var(--color-action-secondary-bg);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .personal-cpd-selection-trigger:hover,
+:root[data-theme="dark"] .personal-cpd-selection-trigger:focus-visible,
+:root[data-theme="dark"] .personal-cpd-selection-actions button:hover:not(:disabled),
+:root[data-theme="dark"] .personal-cpd-selection-actions button:focus-visible,
+:root[data-theme="dark"] .personal-cpd-notes-toggle:hover,
+:root[data-theme="dark"] .personal-cpd-notes-toggle:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-action-secondary-hover);
+}
+
+:root[data-theme="dark"] .personal-cpd-restore-button {
+  border-color: var(--color-primary) !important;
+  background: var(--color-primary-soft) !important;
+  color: var(--color-primary-strong) !important;
+}
+
+:root[data-theme="dark"] .personal-cpd-row-selection-box {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  box-shadow: inset 0 1px 0 var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .personal-cpd-slider-visual {
+  background: var(--color-control-disabled-bg);
+}
+
+:root[data-theme="dark"] .personal-cpd-slider-thumb {
+  border-color: var(--color-surface-raised);
+}
+
+:root[data-theme="dark"] .cycle-create-surface,
+:root[data-theme="dark"] .cycle-create-name > strong {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme="dark"] .settings-navigation button::before {
+  background: var(--color-surface-selected);
+  box-shadow: inset 0 1px 0 var(--color-border-soft);
+}
+
+:root[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] .glass-select-trigger,
+:root[data-theme="dark"] .glass-date-picker-trigger,
+:root[data-theme="dark"] .numeric-input,
+:root[data-theme="dark"] .table-shell input,
+:root[data-theme="dark"] .form-strip input,
+:root[data-theme="dark"] .rule-field input {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  color: var(--color-control-text);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: var(--color-text-subtle);
+}
+
+:root[data-theme="dark"] input:disabled,
+:root[data-theme="dark"] textarea:disabled,
+:root[data-theme="dark"] .glass-select-trigger:disabled,
+:root[data-theme="dark"] .button:disabled,
+:root[data-theme="dark"] .icon-only-button:disabled {
+  border-color: var(--color-border-soft);
+  background: var(--color-control-disabled-bg);
+  color: var(--color-control-disabled);
+}
+
+:root[data-theme="dark"] .button:not(.primary):not(.danger):not(.danger-button):not(.quiet):not(.ghost),
+:root[data-theme="dark"] .icon-button:not(.primary),
+:root[data-theme="dark"] .mini-button,
+:root[data-theme="dark"] .table-context-menu button {
+  border-color: var(--color-border);
+  background: var(--color-action-secondary-bg);
+  color: var(--color-control-text);
+}
+
+:root[data-theme="dark"] .button:not(.primary):not(.danger):not(.danger-button):not(.quiet):not(.ghost):hover:not(:disabled),
+:root[data-theme="dark"] .icon-button:not(.primary):hover:not(:disabled),
+:root[data-theme="dark"] .mini-button:hover:not(:disabled),
+:root[data-theme="dark"] .table-context-menu button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-action-secondary-hover);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .button.quiet,
+:root[data-theme="dark"] .button.ghost,
+:root[data-theme="dark"] .mini-link-button,
+:root[data-theme="dark"] .icon-only-button,
+:root[data-theme="dark"] .employee-search-clear,
+:root[data-theme="dark"] .glass-date-picker-clear,
+:root[data-theme="dark"] .table-reset-sort {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .personal-cpd-load-error button,
+:root[data-theme="dark"] .table-read-error button,
+:root[data-theme="dark"] .table-read-error-cell button {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .conflict-page .table-read-error,
+:root[data-theme="dark"] .conflict-page .table-read-error-cell {
+  border-color: var(--color-danger);
+  border-left-width: 1px;
+  border-left-color: var(--color-border-soft);
+  background: var(--color-danger-soft) !important;
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .button.primary,
+:root[data-theme="dark"] .icon-button.primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-on);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .button > span {
+  color: inherit;
+}
+
+:root[data-theme="dark"] .button.primary:hover:not(:disabled),
+:root[data-theme="dark"] .icon-button.primary:hover:not(:disabled) {
+  border-color: var(--color-action-primary-hover);
+  background: var(--color-action-primary-hover);
+}
+
+:root[data-theme="dark"] .button.primary:active:not(:disabled),
+:root[data-theme="dark"] .icon-button.primary:active:not(:disabled) {
+  border-color: var(--color-action-primary-pressed);
+  background: var(--color-action-primary-pressed);
+}
+
+:root[data-theme="dark"] .button.danger {
+  border-color: var(--color-danger);
+  background: transparent;
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .button.danger:hover:not(:disabled) {
+  background: var(--color-action-danger-hover);
+}
+
+:root[data-theme="dark"] .button.danger-button {
+  border-color: var(--color-action-danger-solid);
+  background: var(--color-action-danger-solid);
+  color: var(--color-action-danger-on);
+}
+
+:root[data-theme="dark"] .button.danger-button:hover:not(:disabled) {
+  border-color: var(--color-action-danger-solid-hover);
+  background: var(--color-action-danger-solid-hover);
+}
+
+:root[data-theme="dark"] .button.primary:disabled,
+:root[data-theme="dark"] .button.danger:disabled,
+:root[data-theme="dark"] .button.danger-button:disabled,
+:root[data-theme="dark"] .button.quiet:disabled,
+:root[data-theme="dark"] .button.ghost:disabled,
+:root[data-theme="dark"] .icon-button.primary:disabled {
+  border-color: var(--color-border-soft);
+  background: var(--color-control-disabled-bg);
+  color: var(--color-control-disabled);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .staffing-holiday-remove {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .glass-select-menu,
+:root[data-theme="dark"] .glass-date-picker-menu,
+:root[data-theme="dark"] .table-context-menu,
+:root[data-theme="dark"] .matrix-display-popover,
+:root[data-theme="dark"] .info-tip-content {
+  border-color: var(--color-border);
+  background: var(--color-surface-glass-strong);
+  color: var(--color-text);
+  box-shadow: var(--shadow-overlay);
+}
+
+:root[data-theme="dark"] [role="option"],
+:root[data-theme="dark"] [role="menuitem"],
+:root[data-theme="dark"] .glass-date-picker-day {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] [role="option"]:hover,
+:root[data-theme="dark"] [role="option"][aria-selected="true"],
+:root[data-theme="dark"] [role="menuitem"]:hover,
+:root[data-theme="dark"] .glass-date-picker-day:hover,
+:root[data-theme="dark"] .glass-date-picker-day.selected {
+  border-color: var(--color-primary);
+  background: var(--color-surface-selected);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .glass-date-picker-clear {
+  background: var(--color-surface-selected);
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .glass-date-picker-clear:hover,
+:root[data-theme="dark"] .glass-date-picker-clear:focus-visible {
+  background: var(--color-control-hover);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .info-tip-trigger {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+:root[data-theme="dark"] .info-tip-trigger:hover,
+:root[data-theme="dark"] .info-tip-trigger:focus-visible {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .dialog-backdrop,
+:root[data-theme="dark"] .drawer-backdrop,
+:root[data-theme="dark"] .staffing-comparison-backdrop {
+  background: var(--color-backdrop);
+}
+
+:root[data-theme="dark"] .import-preflight-dialog,
+:root[data-theme="dark"] .forecast-dialog,
+:root[data-theme="dark"] .attendance-entry-dialog,
+:root[data-theme="dark"] .attendance-revoke-dialog,
+:root[data-theme="dark"] .staffing-comparison-overlay,
+:root[data-theme="dark"] .schedule-publication-drawer,
+:root[data-theme="dark"] .schedule-decision-drawer,
+:root[data-theme="dark"] .employee-detail-drawer,
+:root[data-theme="dark"] .schedule-side-stack {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-overlay);
+}
+
+:root[data-theme="dark"] .dialog-heading,
+:root[data-theme="dark"] .dialog-actions,
+:root[data-theme="dark"] .drawer-flow-heading,
+:root[data-theme="dark"] .schedule-decision-drawer-heading {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+}
+
+/* Staffing comparison is rendered as a portal over the cycle page. Keep every
+   nested surface on the dark theme so translucent light defaults do not leak
+   through the modal hierarchy. */
+:root[data-theme="dark"] .staffing-comparison-layer {
+  background: color-mix(in srgb, var(--color-backdrop) 88%, transparent);
+}
+
+:root[data-theme="dark"] .staffing-comparison-heading,
+:root[data-theme="dark"] .staffing-comparison-footer {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .staffing-plan-card {
+  border-color: var(--color-border);
+  background: var(--color-surface-muted);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .staffing-plan-card-heading {
+  background: var(--color-surface-selected);
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .staffing-change-block,
+:root[data-theme="dark"] .staffing-change-toggle.standalone {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+}
+
+:root[data-theme="dark"] .staffing-change-block.selected,
+:root[data-theme="dark"] .staffing-change-toggle.standalone.selected {
+  border-color: var(--color-primary);
+  background: var(--color-surface-selected);
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+:root[data-theme="dark"] .staffing-comparison-progress {
+  background: var(--color-info-soft);
+}
+
+:root[data-theme="dark"] .staffing-results-horizontal {
+  background: var(--color-surface-muted);
+}
+
+:root[data-theme="dark"] .toast,
+:root[data-theme="dark"] .undo-toast,
+:root[data-theme="dark"] .busy-overlay-card {
+  border-color: var(--color-border);
+  background: var(--color-surface-glass-strong);
+  color: var(--color-text);
+  box-shadow: var(--shadow-overlay);
+}
+
+:root[data-theme="dark"] .inline-warning,
+:root[data-theme="dark"] .duty-roster-warning,
+:root[data-theme="dark"] .status-warning,
+:root[data-theme="dark"] .warning-box,
+:root[data-theme="dark"] .cycle-demand-exception {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+:root[data-theme="dark"] .inline-error,
+:root[data-theme="dark"] .error-box,
+:root[data-theme="dark"] .toast-error,
+:root[data-theme="dark"] .export-result-panel.error,
+:root[data-theme="dark"] .cycle-demand-exception.blocked,
+:root[data-theme="dark"] .operation-feedback.error {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .inline-success,
+:root[data-theme="dark"] .success-box,
+:root[data-theme="dark"] .operation-feedback,
+:root[data-theme="dark"] .export-result-panel.ready,
+:root[data-theme="dark"] .export-result-panel.active {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+:root[data-theme="dark"] .operation-feedback.info {
+  border-color: var(--color-info);
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+:root[data-theme="dark"] .quiet-empty,
+:root[data-theme="dark"] .support-normal-state,
+:root[data-theme="dark"] .empty-state,
+:root[data-theme="dark"] .loading-state,
+:root[data-theme="dark"] .overview-execution-empty,
+:root[data-theme="dark"] .overview-execution-loading,
+:root[data-theme="dark"] .overview-execution-quiet,
+:root[data-theme="dark"] .settings-feedback,
+:root[data-theme="dark"] .schedule-job-outcome-summary,
+:root[data-theme="dark"] .schedule-version-check-empty {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .table-shell,
+:root[data-theme="dark"] .editable-grid,
+:root[data-theme="dark"] .schedule-matrix-table,
+:root[data-theme="dark"] .request-matrix-table,
+:root[data-theme="dark"] .duty-roster-matrix-scroll {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] table,
+:root[data-theme="dark"] thead,
+:root[data-theme="dark"] tbody,
+:root[data-theme="dark"] tr,
+:root[data-theme="dark"] th,
+:root[data-theme="dark"] td {
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] thead th,
+:root[data-theme="dark"] .table-head,
+:root[data-theme="dark"] .sticky-label-column,
+:root[data-theme="dark"] .duty-roster-matrix-scroll thead th,
+:root[data-theme="dark"] .duty-roster-matrix-scroll th:first-child,
+:root[data-theme="dark"] .duty-roster-matrix-scroll th:nth-child(2) {
+  background: var(--color-table-header);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] tbody td,
+:root[data-theme="dark"] tbody th,
+:root[data-theme="dark"] .duty-roster-matrix-scroll tbody td,
+:root[data-theme="dark"] .duty-roster-matrix-scroll tbody th:nth-child(2) {
+  background: var(--color-table-row);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] tbody tr:nth-child(even) td,
+:root[data-theme="dark"] tbody tr:nth-child(even) th {
+  background: var(--color-table-row-alt);
+}
+
+:root[data-theme="dark"] tbody tr:hover td,
+:root[data-theme="dark"] tbody tr:hover th,
+:root[data-theme="dark"] .selected-row td,
+:root[data-theme="dark"] .matrix-cell-selected .matrix-cell-button {
+  background: var(--color-table-hover);
+}
+
+:root[data-theme="dark"] .matrix-cell-selected {
+  outline-color: var(--color-focus-ring);
+  background: var(--color-surface-selected) !important;
+  box-shadow: inset 0 0 0 1px var(--color-selection);
+}
+
+:root[data-theme="dark"] .schedule-matrix-table td.matrix-row-hover:not(.matrix-cell-selected) .matrix-cell-button,
+:root[data-theme="dark"] .schedule-matrix-table td.sticky-label-column.matrix-row-hover {
+  background: var(--color-surface-hover);
+}
+
+:root[data-theme="dark"] .schedule-matrix-table td.matrix-cell-selected .matrix-cell-button {
+  background: var(--color-surface-selected) !important;
+}
+
+:root[data-theme="dark"] .schedule-matrix-table td.matrix-cell-range-selected .matrix-cell-button {
+  background: var(--color-surface-selected);
+}
+
+:root[data-theme="dark"] .schedule-matrix-table .row-label,
+:root[data-theme="dark"] .request-matrix-table .row-label {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .schedule-matrix-table td.matrix-weekend-label,
+:root[data-theme="dark"] .request-matrix-table td.matrix-weekend-label {
+  background: var(--color-table-row-alt);
+}
+
+:root[data-theme="dark"] .matrix-cell-button {
+  border-color: transparent;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .matrix-cell-content.has-shift strong {
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .matrix-cell-content.rest-cell strong {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .matrix-cell-button:hover,
+:root[data-theme="dark"] .duty-roster-cell span button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-surface-selected);
+}
+
+:root[data-theme="dark"] .duty-roster-cell span button {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .duty-roster-config-toggle,
+:root[data-theme="dark"] .duty-roster-slot > legend,
+:root[data-theme="dark"] .duty-roster-exclusions summary {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .duty-roster-slot {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .duty-roster-date-list button {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .duty-roster-date-list button:hover:not(.active) {
+  border-color: var(--color-primary);
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .duty-roster-date-list button.active {
+  border-color: var(--color-primary);
+  background: var(--color-surface-selected);
+  color: var(--color-primary-strong);
+  box-shadow: inset 0 0 0 1px var(--color-selection);
+}
+
+:root[data-theme="dark"] .duty-roster-color-swatches button {
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .duty-roster-color-swatches button.active {
+  border-color: var(--color-primary-strong);
+  box-shadow: 0 0 0 2px var(--color-surface-raised), 0 0 0 3px var(--color-primary);
+}
+
+:root[data-theme="dark"] .duty-roster-color-swatches button.clear {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .filter-pill,
+:root[data-theme="dark"] .status-chip,
+:root[data-theme="dark"] .root-cause-chip,
+:root[data-theme="dark"] .rule-chip,
+:root[data-theme="dark"] .candidate-plan-snapshot-chip,
+:root[data-theme="dark"] .duty-roster-status,
+:root[data-theme="dark"] .duty-roster-matrix-kpis span,
+:root[data-theme="dark"] .conflict-queue-meta span,
+:root[data-theme="dark"] .fairness-review-metrics span {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .filter-pill.active,
+:root[data-theme="dark"] .status-chip.on,
+:root[data-theme="dark"] .duty-roster-plan-state > span.dirty {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .format-option,
+:root[data-theme="dark"] .conflict-results-queue,
+:root[data-theme="dark"] .conflict-inspector,
+:root[data-theme="dark"] .fairness-review-summary,
+:root[data-theme="dark"] .fairness-review-matrix-panel,
+:root[data-theme="dark"] .fairness-inspector-panel,
+:root[data-theme="dark"] .staffing-holiday-list,
+:root[data-theme="dark"] .staffing-holiday-row,
+:root[data-theme="dark"] .overview-execution-shell,
+:root[data-theme="dark"] .overview-execution-context,
+:root[data-theme="dark"] .overview-execution-issues,
+:root[data-theme="dark"] .schedule-secondary-disclosure,
+:root[data-theme="dark"] .support-details,
+:root[data-theme="dark"] .selected-cell-section,
+:root[data-theme="dark"] .selected-cell-head {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .schedule-page .schedule-secondary-disclosure,
+:root[data-theme="dark"] .schedule-page .schedule-scope-details,
+:root[data-theme="dark"] .fairness-page .fairness-secondary-disclosure,
+:root[data-theme="dark"] .staffing-holiday-empty,
+:root[data-theme="dark"] .root-cause-head > div,
+:root[data-theme="dark"] .candidate-row,
+:root[data-theme="dark"] .repair-option,
+:root[data-theme="dark"] .next-action {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .selected-cell-inspector,
+:root[data-theme="dark"] .selected-cell-inspector.is-selected {
+  border-color: var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-selection), var(--shadow-sm);
+}
+
+:root[data-theme="dark"] .selected-cell-list,
+:root[data-theme="dark"] .selected-cell-quiet,
+:root[data-theme="dark"] .selected-cell-routine-actions,
+:root[data-theme="dark"] .adjustment-request-details,
+:root[data-theme="dark"] .adjustment-request-facts,
+:root[data-theme="dark"] .adjustment-request-summary {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .selected-cell-result,
+:root[data-theme="dark"] .adjustment-request-entry {
+  border-color: var(--color-border-soft);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .cell-state {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .cell-state.locked {
+  border-color: var(--color-info);
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+:root[data-theme="dark"] .cell-state.warning {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+:root[data-theme="dark"] .cell-state.danger {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .adjustment-request-option {
+  border-color: var(--color-border-soft);
+  background: var(--color-control-bg);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .adjustment-request-option:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-hover);
+}
+
+:root[data-theme="dark"] .adjustment-request-option.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-surface-selected);
+  box-shadow: inset 0 0 0 1px var(--color-selection);
+}
+
+:root[data-theme="dark"] .adjustment-request-option > span {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .adjustment-request-conclusion:not(.is-ready):not(.is-warning):not(.is-blocked) {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .adjustment-request-conclusion.is-ready {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+:root[data-theme="dark"] .adjustment-request-conclusion.is-warning {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+:root[data-theme="dark"] .adjustment-request-conclusion.is-blocked {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .metric-emphasis-cell {
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .selected-row .metric-emphasis-cell {
+  background: var(--color-table-hover);
+}
+
+:root[data-theme="dark"] .root-cause-head span,
+:root[data-theme="dark"] .repair-option span,
+:root[data-theme="dark"] .candidate-row span,
+:root[data-theme="dark"] .next-action span,
+:root[data-theme="dark"] .root-cause-explain {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .format-option:hover,
+:root[data-theme="dark"] .format-option.active {
+  border-color: var(--color-primary);
+  background: var(--color-surface-selected);
+}
+
+:root[data-theme="dark"] .schedule-command-surface,
+:root[data-theme="dark"] .schedule-command-running,
+:root[data-theme="dark"] .schedule-version-check-content,
+:root[data-theme="dark"] .candidate-batch-panel,
+:root[data-theme="dark"] .publication-context,
+:root[data-theme="dark"] .attendance-workbench,
+:root[data-theme="dark"] .export-confirmation-panel,
+:root[data-theme="dark"] .cycle-demand-workbench,
+:root[data-theme="dark"] .employee-workbench,
+:root[data-theme="dark"] .position-cpd-workbench {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .export-result-panel > .export-flow-step {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .export-flow-card > .export-flow-step {
+  border-color: var(--color-border-soft);
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .export-flow-card > .export-flow-step.active,
+:root[data-theme="dark"] .export-flow-card > .export-flow-step.ready,
+:root[data-theme="dark"] .export-flow-card > .export-flow-step.export-path-step.done {
+  background: var(--color-primary-soft);
+}
+
+:root[data-theme="dark"] .export-flow-card > .export-flow-step.done:not(.export-path-step) {
+  background: transparent;
+}
+
+:root[data-theme="dark"] .export-result-panel.pending,
+:root[data-theme="dark"] .export-result-panel.pending > .export-flow-step {
+  background: var(--color-surface-muted);
+}
+
+:root[data-theme="dark"] .export-result-panel > .export-flow-step.active,
+:root[data-theme="dark"] .export-result-panel > .export-flow-step.ready {
+  background: var(--color-primary-soft);
+}
+
+:root[data-theme="dark"] .export-result-panel > .export-flow-step.done {
+  background: var(--color-success-soft);
+}
+
+:root[data-theme="dark"] .export-result-panel > .export-flow-step.error {
+  background: var(--color-danger-soft);
+}
+
+:root[data-theme="dark"] .export-result-state,
+:root[data-theme="dark"] .export-result-state.pending {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .export-result-state.ready,
+:root[data-theme="dark"] .export-result-state.active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .export-confirmation-panel.done,
+:root[data-theme="dark"] .export-result-state.success {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+:root[data-theme="dark"] .export-result-state.error {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .rule-list,
+:root[data-theme="dark"] .rule-card {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .rule-kind.soft {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .rule-kind.hard {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .switch-control {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  color: var(--color-text-secondary);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .switch-control i {
+  background: var(--color-text-muted);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .switch-control:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-control-hover);
+  box-shadow: 0 0 0 2px var(--color-selection);
+}
+
+:root[data-theme="dark"] .switch-control.on {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+:root[data-theme="dark"] .switch-control.on i {
+  background: var(--color-success);
+  box-shadow: none;
+}
+
+/* Page titles are content origins, not raised panels. */
+:root[data-theme="dark"] .page-header {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Keep schedule disclosures quiet until opened and remove light-theme materials from hidden branches. */
+:root[data-theme="dark"] .schedule-page .schedule-secondary-disclosure,
+:root[data-theme="dark"] .schedule-page .schedule-command-details,
+:root[data-theme="dark"] .schedule-page .support-details,
+:root[data-theme="dark"] .schedule-page .selected-cell-routine-actions {
+  border-color: var(--color-border-soft);
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .schedule-page .schedule-secondary-disclosure > summary,
+:root[data-theme="dark"] .schedule-page .schedule-command-details > summary,
+:root[data-theme="dark"] .schedule-page .schedule-generation-settings > summary,
+:root[data-theme="dark"] .schedule-page .support-details > summary,
+:root[data-theme="dark"] .schedule-page .selected-cell-routine-actions > summary {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .schedule-page .schedule-secondary-disclosure > summary:hover,
+:root[data-theme="dark"] .schedule-page .schedule-command-details > summary:hover,
+:root[data-theme="dark"] .schedule-page .schedule-generation-settings > summary:hover,
+:root[data-theme="dark"] .schedule-page .support-details > summary:hover,
+:root[data-theme="dark"] .schedule-page .selected-cell-routine-actions > summary:hover {
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .schedule-page .schedule-version-check {
+  border-color: var(--color-border-soft);
+  background: transparent;
+}
+
+:root[data-theme="dark"] .schedule-page .schedule-version-check-list > article,
+:root[data-theme="dark"] .schedule-page .health-kpis > div,
+:root[data-theme="dark"] .schedule-page .scorecard-kpis > div,
+:root[data-theme="dark"] .schedule-page .scorecard-detail-grid > div,
+:root[data-theme="dark"] .schedule-page .scorecard-ranking,
+:root[data-theme="dark"] .schedule-page .scorecard-breakdown,
+:root[data-theme="dark"] .schedule-page .scorecard-notes,
+:root[data-theme="dark"] .schedule-page .scorecard-topline-summary,
+:root[data-theme="dark"] .schedule-page .scorecard-breakdown-row,
+:root[data-theme="dark"] .schedule-page .scorecard-ranking-row,
+:root[data-theme="dark"] .schedule-page .scorecard-notes > div,
+:root[data-theme="dark"] .schedule-page .summary-strip > div,
+:root[data-theme="dark"] .schedule-page .candidate-selected-metrics > div,
+:root[data-theme="dark"] .schedule-page .schedule-job-outcome-metrics > div,
+:root[data-theme="dark"] .schedule-page .schedule-job-root-cause-list > article {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .schedule-page .health-score,
+:root[data-theme="dark"] .schedule-page .scorecard-main-score,
+:root[data-theme="dark"] .schedule-page .scorecard-staffing-summary,
+:root[data-theme="dark"] .schedule-page .scorecard-actions > span,
+:root[data-theme="dark"] .schedule-page .candidate-batch-state,
+:root[data-theme="dark"] .schedule-page .candidate-plan-detail,
+:root[data-theme="dark"] .schedule-page .candidate-delta-table,
+:root[data-theme="dark"] .schedule-page .schedule-job-control {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .schedule-page .health-gap-table {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+}
+
+:root[data-theme="dark"] .schedule-page .health-gap-head > span,
+:root[data-theme="dark"] .schedule-page .candidate-delta-head {
+  border-color: var(--color-border-soft);
+  background: var(--color-table-header);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .schedule-page .candidate-plan-row {
+  border-color: var(--color-border-soft);
+  background: var(--color-control-bg);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .schedule-page .candidate-plan-row:hover:not(:disabled),
+:root[data-theme="dark"] .schedule-page .candidate-plan-row:focus-visible:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-surface-hover);
+}
+
+:root[data-theme="dark"] .schedule-page .candidate-plan-row.selected {
+  border-color: var(--color-primary);
+  background: var(--color-surface-selected);
+  box-shadow: inset 0 0 0 1px var(--color-selection);
+}
+
+:root[data-theme="dark"] .schedule-page .candidate-batch-state.is-active,
+:root[data-theme="dark"] .schedule-page .schedule-job-control.is-active,
+:root[data-theme="dark"] .schedule-page .schedule-job-control.candidate-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+:root[data-theme="dark"] .schedule-page .candidate-batch-state.is-stale {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
+:root[data-theme="dark"] .schedule-page .health-ok .health-score,
+:root[data-theme="dark"] .schedule-page .score-ok .scorecard-main-score,
+:root[data-theme="dark"] .schedule-page .score-good .scorecard-main-score {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+}
+
+:root[data-theme="dark"] .schedule-page .health-warning .health-score,
+:root[data-theme="dark"] .schedule-page .score-warning .scorecard-main-score,
+:root[data-theme="dark"] .schedule-page .health-issue.warning,
+:root[data-theme="dark"] .schedule-page .scorecard-template-note {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+:root[data-theme="dark"] .schedule-page .health-blocked .health-score,
+:root[data-theme="dark"] .schedule-page .score-blocked .scorecard-main-score,
+:root[data-theme="dark"] .schedule-page .health-issue.blocked,
+:root[data-theme="dark"] .schedule-page .conflict-snippet {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .schedule-page .scorecard-toggle {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .schedule-page .scorecard-toggle:hover {
+  border-color: var(--color-primary);
+  background: var(--color-control-hover);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .schedule-page .health-block.actions ol,
+:root[data-theme="dark"] .schedule-page .scorecard-summary,
+:root[data-theme="dark"] .schedule-page .scorecard-actions > span,
+:root[data-theme="dark"] .schedule-page .conflict-snippet strong,
+:root[data-theme="dark"] .schedule-page .conflict-snippet span {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .numeric-input-stepper {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+}
+
+:root[data-theme="dark"] .numeric-input-stepper button + button {
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .numeric-input-stepper button {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .numeric-input-stepper button:hover:not(:disabled),
+:root[data-theme="dark"] .numeric-input-stepper button:focus-visible {
+  background: var(--color-surface-hover);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .conflict-focus-card.severity-error {
+  border-color: var(--color-border-soft);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .conflict-focus-card.severity-warning {
+  border-color: var(--color-border-soft);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .scrollbar-overlay-thumb {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme="dark"] input[type="date"],
+:root[data-theme="dark"] input[type="time"],
+:root[data-theme="dark"] input[type="number"] {
+  color-scheme: dark;
+}
+
+/* Cross-page dark-theme seal: page-specific workbench styles must consume the
+   same semantic surfaces as the shell. These selectors close the remaining
+   light-only seams in duty roster, shared controls and sticky table regions. */
+:root[data-theme="dark"] .page-kicker {
+  border-color: var(--color-border-soft);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+:root[data-theme="dark"] .duty-roster-page {
+  --duty-line: var(--color-border-soft);
+  --duty-surface: var(--color-surface-raised);
+  --duty-muted: var(--color-text-muted);
+  --duty-ink: var(--color-text);
+  --duty-accent: var(--color-primary-strong);
+  --duty-accent-soft: var(--color-primary-soft);
+  --duty-success: var(--color-success);
+  --duty-warning: var(--color-warning);
+}
+
+:root[data-theme="dark"] .duty-roster-empty-state,
+:root[data-theme="dark"] .duty-roster-slot,
+:root[data-theme="dark"] .duty-roster-matrix-scroll,
+:root[data-theme="dark"] .duty-roster-matrix-scroll thead th,
+:root[data-theme="dark"] .duty-roster-matrix-scroll th:first-child,
+:root[data-theme="dark"] .duty-roster-matrix-scroll thead th:nth-child(2),
+:root[data-theme="dark"] .duty-roster-matrix-scroll tbody th:nth-child(2),
+:root[data-theme="dark"] .duty-roster-matrix-scroll tbody tr:hover th:nth-child(2) {
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .duty-roster-empty-state {
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .duty-roster-rail-heading strong,
+:root[data-theme="dark"] .duty-roster-status.muted,
+:root[data-theme="dark"] .duty-roster-matrix-kpis span,
+:root[data-theme="dark"] .duty-roster-plan-state > span {
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .duty-roster-plan:hover:not(:disabled),
+:root[data-theme="dark"] .duty-roster-plan.active,
+:root[data-theme="dark"] .duty-roster-date-list button:hover,
+:root[data-theme="dark"] .duty-roster-date-list button.active,
+:root[data-theme="dark"] .duty-roster-cell-trigger:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .duty-roster-warning,
+:root[data-theme="dark"] .duty-roster-status.warning,
+:root[data-theme="dark"] .duty-roster-matrix-kpis strong,
+:root[data-theme="dark"] .duty-roster-plan-state > span.warning {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+:root[data-theme="dark"] .duty-roster-status.success,
+:root[data-theme="dark"] .duty-roster-matrix-kpis strong.ok,
+:root[data-theme="dark"] .duty-roster-plan-state > span.success {
+  border-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+:root[data-theme="dark"] .duty-roster-slot input,
+:root[data-theme="dark"] .duty-roster-exclusion input,
+:root[data-theme="dark"] .duty-roster-date-list button {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  color: var(--color-control-text);
+}
+
+:root[data-theme="dark"] .duty-roster-matrix-scroll th,
+:root[data-theme="dark"] .duty-roster-matrix-scroll td {
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .duty-roster-matrix-scroll tbody td {
+  background: var(--duty-date-tint, var(--color-table-row));
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .duty-roster-matrix-scroll thead th.colored {
+  background: color-mix(in srgb, var(--duty-date-color) 18%, var(--color-table-header));
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .duty-roster-color-swatches button.active {
+  box-shadow: 0 0 0 2px var(--color-surface-raised), 0 0 0 3px var(--color-primary);
+}
+
+:root[data-theme="dark"] .glass-select-trigger,
+:root[data-theme="dark"] .glass-date-picker-trigger,
+:root[data-theme="dark"] .glass-option,
+:root[data-theme="dark"] .glass-bulk-option,
+:root[data-theme="dark"] .glass-date-picker-months button,
+:root[data-theme="dark"] .glass-date-picker-today,
+:root[data-theme="dark"] .glass-date-picker-day {
+  color: var(--color-control-text);
+}
+
+:root[data-theme="dark"] .glass-select-trigger:hover:not(:disabled),
+:root[data-theme="dark"] .glass-select-trigger:focus-visible,
+:root[data-theme="dark"] .glass-date-picker-trigger:hover:not(:disabled),
+:root[data-theme="dark"] .glass-date-picker-trigger:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-control-hover);
+  box-shadow: 0 0 0 3px var(--color-selection);
+}
+
+:root[data-theme="dark"] .glass-select-trigger .placeholder,
+:root[data-theme="dark"] .glass-date-picker-trigger .placeholder,
+:root[data-theme="dark"] .glass-option.empty,
+:root[data-theme="dark"] .glass-bulk-option,
+:root[data-theme="dark"] .glass-date-picker-help {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme="dark"] .glass-date-picker-menu,
+:root[data-theme="dark"] .glass-select-menu {
+  background: var(--color-surface-glass-strong);
+  box-shadow: var(--shadow-overlay);
+}
+
+:root[data-theme="dark"] .glass-date-picker-months button,
+:root[data-theme="dark"] .glass-date-picker-today,
+:root[data-theme="dark"] .glass-date-picker-day:hover,
+:root[data-theme="dark"] .glass-date-picker-day:focus-visible {
+  background: var(--color-control-hover);
+}
+
+:root[data-theme="dark"] .multi-check {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+}
+
+:root[data-theme="dark"] .multi-check.checked {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-on);
+}
+
+/* Remaining page-local surfaces that historically used light-only literals. */
+:root[data-theme="dark"] .attendance-form-field > input,
+:root[data-theme="dark"] .attendance-form-field > textarea,
+:root[data-theme="dark"] .attendance-preview-notes,
+:root[data-theme="dark"] .attendance-revoke-fact,
+:root[data-theme="dark"] .staffing-results-horizontal,
+:root[data-theme="dark"] .staffing-results-horizontal tbody th,
+:root[data-theme="dark"] .staffing-detail-card-inner,
+:root[data-theme="dark"] .staffing-detail-facts > span,
+:root[data-theme="dark"] .schedule-matrix-table,
+:root[data-theme="dark"] .request-matrix-table {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .staffing-results-horizontal thead th {
+  background: var(--color-table-header);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .staffing-results-horizontal th,
+:root[data-theme="dark"] .staffing-results-horizontal td {
+  border-color: var(--color-border-soft);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .attendance-form-field > input:focus,
+:root[data-theme="dark"] .attendance-form-field > textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-selection);
+}
+
+:root[data-theme="dark"] .schedule-matrix-table,
+:root[data-theme="dark"] .request-matrix-table,
+:root[data-theme="dark"] .schedule-matrix-table th.sticky-label-column,
+:root[data-theme="dark"] .schedule-matrix-table td.sticky-label-column,
+:root[data-theme="dark"] .request-matrix-table th.sticky-label-column,
+:root[data-theme="dark"] .request-matrix-table td.sticky-label-column {
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+  box-shadow: 1px 0 0 var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .schedule-matrix-table.table-scrolled-x th.sticky-label-column,
+:root[data-theme="dark"] .schedule-matrix-table.table-scrolled-x td.sticky-label-column,
+:root[data-theme="dark"] .request-matrix-table.table-scrolled-x th.sticky-label-column,
+:root[data-theme="dark"] .request-matrix-table.table-scrolled-x td.sticky-label-column {
+  box-shadow: 9px 0 14px color-mix(in srgb, var(--color-text) 24%, transparent), 1px 0 0 var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .staffing-results-horizontal,
+:root[data-theme="dark"] .staffing-detail-card-inner,
+:root[data-theme="dark"] .staffing-detail-facts > span,
+:root[data-theme="dark"] .forecast-source-row,
+:root[data-theme="dark"] .forecast-correction-mode,
+:root[data-theme="dark"] .employee-search-control,
+:root[data-theme="dark"] .personal-cpd-selection-trigger,
+:root[data-theme="dark"] .personal-cpd-selection-actions button {
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .staffing-results-horizontal tbody th,
+:root[data-theme="dark"] .staffing-detail-facts > span,
+:root[data-theme="dark"] .forecast-source-row,
+:root[data-theme="dark"] .forecast-correction-mode button {
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .employee-search-control:focus-within,
+:root[data-theme="dark"] .personal-cpd-selection-trigger:hover,
+:root[data-theme="dark"] .personal-cpd-selection-trigger:focus-visible,
+:root[data-theme="dark"] .personal-cpd-selection-actions button:hover:not(:disabled),
+:root[data-theme="dark"] .personal-cpd-selection-actions button:focus-visible {
+  border-color: var(--color-primary);
+  background: var(--color-control-hover);
+  box-shadow: 0 0 0 2px var(--color-selection);
+}
+
+:root[data-theme="dark"] .info-tip-content {
+  border-color: var(--color-border);
+  background: var(--color-surface-glass-strong);
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-overlay);
+}
+
+:root[data-theme="dark"] .icon-only-button {
+  background: var(--color-control-bg);
+  color: var(--color-text-secondary);
+}
+
+/* Cross-page surface parity for page-local sections and scroll planes. */
+:root[data-theme="dark"] .overview-today-section,
+:root[data-theme="dark"] .overview-execution-conclusion,
+:root[data-theme="dark"] .overview-execution-issue,
+:root[data-theme="dark"] .overview-execution-history,
+:root[data-theme="dark"] .employee-table-surface,
+:root[data-theme="dark"] .employee-search-control,
+:root[data-theme="dark"] .position-cpd-section .table-shell,
+:root[data-theme="dark"] .position-cpd-section .table-shell::before,
+:root[data-theme="dark"] .cycle-context-panel,
+:root[data-theme="dark"] .cycle-demand-secondary-panel,
+:root[data-theme="dark"] .cycle-demand-primary-panel .table-shell,
+:root[data-theme="dark"] .cycle-prep-step,
+:root[data-theme="dark"] .prep-import-details,
+:root[data-theme="dark"] .staffing-change-block,
+:root[data-theme="dark"] .staffing-change-toggle,
+:root[data-theme="dark"] .schedule-support-card,
+:root[data-theme="dark"] .schedule-command-surface,
+:root[data-theme="dark"] .schedule-generation-settings,
+:root[data-theme="dark"] .schedule-version-check,
+:root[data-theme="dark"] .conflict-diagnostic-layout,
+:root[data-theme="dark"] .conflict-root-cause-panel,
+:root[data-theme="dark"] .fairness-review-panel,
+:root[data-theme="dark"] .fairness-rest-debt-panel,
+:root[data-theme="dark"] .export-confirmation-panel,
+:root[data-theme="dark"] .display-preferences-panel,
+:root[data-theme="dark"] .staffing-policy-panel,
+:root[data-theme="dark"] .rule-board,
+:root[data-theme="dark"] .rule-card {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .overview-execution-context,
+:root[data-theme="dark"] .overview-execution-issues,
+:root[data-theme="dark"] .overview-execution-history-list,
+:root[data-theme="dark"] .employee-section-personal-cpd,
+:root[data-theme="dark"] .personal-cpd-groups,
+:root[data-theme="dark"] .cycle-demand-primary-panel .table-shell,
+:root[data-theme="dark"] .cycle-demand-secondary-panel .table-shell,
+:root[data-theme="dark"] .schedule-matrix-table,
+:root[data-theme="dark"] .request-matrix-table,
+:root[data-theme="dark"] .fairness-rest-debt-panel .table-shell {
+  background: var(--color-surface-inset);
+}
+
+:root[data-theme="dark"] .overview-execution-conclusion,
+:root[data-theme="dark"] .overview-execution-issue,
+:root[data-theme="dark"] .overview-execution-history-list,
+:root[data-theme="dark"] .cycle-prep-step,
+:root[data-theme="dark"] .prep-import-details,
+:root[data-theme="dark"] .staffing-change-block,
+:root[data-theme="dark"] .schedule-generation-settings,
+:root[data-theme="dark"] .schedule-support-card,
+:root[data-theme="dark"] .rule-card {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .overview-execution-conclusion.tone-ok,
+:root[data-theme="dark"] .overview-execution-conclusion.tone-warning,
+:root[data-theme="dark"] .overview-execution-conclusion.tone-danger,
+:root[data-theme="dark"] .request-workflow-row.status-pending,
+:root[data-theme="dark"] .request-workflow-row.status-cancelled {
+  background: var(--color-surface-muted);
+}
+
+:root[data-theme="dark"] .request-level {
+  border-color: var(--color-border);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .request-level.try_to_satisfy {
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .cycle-input-page > .page-header {
+  background: var(--color-bg);
+}
+
+:root[data-theme="dark"] .request-matrix-table .shift-pill {
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .forecast-warnings {
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .import-readiness.ready div,
+:root[data-theme="dark"] .import-flow-state.ready {
+  background: var(--color-success-soft);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .import-readiness.blocked div,
+:root[data-theme="dark"] .import-flow-state.blocked {
+  background: var(--color-warning-soft);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .employee-table-surface input,
+:root[data-theme="dark"] .personal-cpd-selection-trigger,
+:root[data-theme="dark"] .personal-cpd-selection-actions button,
+:root[data-theme="dark"] .staffing-change-toggle,
+:root[data-theme="dark"] .forecast-correction-mode,
+:root[data-theme="dark"] .forecast-correction-mode button,
+:root[data-theme="dark"] .rule-card {
+  border-color: var(--color-border);
+  background: var(--color-control-bg);
+  color: var(--color-control-text);
+}
+
+/* Pending master-data edits retain their warning cue on a dark surface. */
+:root[data-theme="dark"] :is(.employee-page, .position-cpd-page) .people-data-table .loading-cell {
+  background: var(--color-surface-muted) !important;
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme="dark"] .position-cpd-page .people-data-table .cell-unsaved:not(.cell-invalid) .cell-editor > input,
+:root[data-theme="dark"] .position-cpd-page .people-data-table .cell-unsaved:not(.cell-invalid) .cell-editor > .numeric-input,
+:root[data-theme="dark"] .position-cpd-page .people-data-table .cell-unsaved:not(.cell-invalid) .glass-select-trigger,
+:root[data-theme="dark"] .position-cpd-page .people-data-table .cell-unsaved:not(.cell-invalid) .compact-color-editor {
+  border-color: var(--color-warning);
+  background-color: var(--color-warning-soft);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-warning) 25%, transparent), 0 0 16px color-mix(in srgb, var(--color-warning) 16%, transparent);
+}
+
+:root[data-theme="dark"] .position-cpd-page .people-data-table .cell-unsaved-switch .switch-control {
+  border-color: var(--color-warning);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-warning) 25%, transparent);
+}
+
+:root[data-theme="dark"] .employee-table-surface input:focus,
+:root[data-theme="dark"] .staffing-change-toggle:hover,
+:root[data-theme="dark"] .rule-card:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-hover);
+}
+
+:root[data-theme="dark"] .schedule-matrix-table,
+:root[data-theme="dark"] .request-matrix-table,
+:root[data-theme="dark"] .position-cpd-section .table-shell,
+:root[data-theme="dark"] .cycle-demand-primary-panel .table-shell,
+:root[data-theme="dark"] .fairness-rest-debt-panel .table-shell {
+  background: var(--color-surface-inset);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .schedule-matrix-table .sticky-label-column,
+:root[data-theme="dark"] .request-matrix-table .sticky-label-column,
+:root[data-theme="dark"] .position-cpd-section .table-shell th,
+:root[data-theme="dark"] .cycle-demand-primary-panel .table-shell th,
+:root[data-theme="dark"] .fairness-rest-debt-panel .table-shell th {
+  background: var(--color-table-header);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .schedule-matrix-table tbody td,
+:root[data-theme="dark"] .request-matrix-table tbody td,
+:root[data-theme="dark"] .position-cpd-section .table-shell td,
+:root[data-theme="dark"] .cycle-demand-primary-panel .table-shell td,
+:root[data-theme="dark"] .fairness-rest-debt-panel .table-shell td {
+  background: var(--color-table-row);
+  color: var(--color-text);
+  border-color: var(--color-border-soft);
+}
+
+/* The remaining page-owned cards, notices and table helpers keep their
+   original geometry but inherit semantic dark surfaces instead of white paint. */
+:root[data-theme="dark"] .overview-today-section,
+:root[data-theme="dark"] .overview-execution-context,
+:root[data-theme="dark"] .overview-execution-issues,
+:root[data-theme="dark"] .overview-execution-history,
+:root[data-theme="dark"] .employee-table-surface,
+:root[data-theme="dark"] .employee-section-personal-cpd > .panel,
+:root[data-theme="dark"] .position-cpd-section > .panel,
+:root[data-theme="dark"] .personal-cpd-groups,
+:root[data-theme="dark"] .cycle-context-panel,
+:root[data-theme="dark"] .cycle-demand-secondary-panel,
+:root[data-theme="dark"] .cycle-prep-step,
+:root[data-theme="dark"] .prep-import-details,
+:root[data-theme="dark"] .staffing-change-block,
+:root[data-theme="dark"] .schedule-support-card,
+:root[data-theme="dark"] .schedule-command-surface,
+:root[data-theme="dark"] .schedule-version-check,
+:root[data-theme="dark"] .conflict-focus-card,
+:root[data-theme="dark"] .fairness-review-summary,
+:root[data-theme="dark"] .fairness-review-matrix-panel,
+:root[data-theme="dark"] .fairness-inspector-panel,
+:root[data-theme="dark"] .export-flow-card,
+:root[data-theme="dark"] .export-confirmation-panel,
+:root[data-theme="dark"] .display-preferences-panel,
+:root[data-theme="dark"] .staffing-policy-panel,
+:root[data-theme="dark"] .rule-board,
+:root[data-theme="dark"] .rule-list {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .overview-today-section > *,
+:root[data-theme="dark"] .overview-execution-context > *,
+:root[data-theme="dark"] .overview-execution-issues > *,
+:root[data-theme="dark"] .overview-execution-history > *,
+:root[data-theme="dark"] .employee-table-surface > *,
+:root[data-theme="dark"] .personal-cpd-groups > *,
+:root[data-theme="dark"] .cycle-prep-step > *,
+:root[data-theme="dark"] .prep-import-details > *,
+:root[data-theme="dark"] .staffing-change-block > *,
+:root[data-theme="dark"] .schedule-support-card > *,
+:root[data-theme="dark"] .conflict-review-layout > *,
+:root[data-theme="dark"] .fairness-review-summary > *,
+:root[data-theme="dark"] .fairness-review-matrix-panel > *,
+:root[data-theme="dark"] .fairness-inspector-panel > *,
+:root[data-theme="dark"] .export-flow-card > *,
+:root[data-theme="dark"] .display-preferences-panel > *,
+:root[data-theme="dark"] .staffing-policy-panel > *,
+:root[data-theme="dark"] .rule-list > * {
+  border-color: var(--color-border-soft);
+}
+
+:root[data-theme="dark"] .overview-today-section button,
+:root[data-theme="dark"] .overview-execution-issues button,
+:root[data-theme="dark"] .overview-execution-history button,
+:root[data-theme="dark"] .employee-table-surface input,
+:root[data-theme="dark"] .cycle-context-panel input,
+:root[data-theme="dark"] .cycle-demand-secondary-panel input,
+:root[data-theme="dark"] .schedule-command-surface input,
+:root[data-theme="dark"] .schedule-version-check button,
+:root[data-theme="dark"] .export-flow-card button,
+:root[data-theme="dark"] .rule-list button {
+  color: var(--color-control-text);
+}
+
+:root[data-theme="dark"] .overview-today-section button:hover,
+:root[data-theme="dark"] .overview-execution-issues button:hover,
+:root[data-theme="dark"] .overview-execution-history button:hover,
+:root[data-theme="dark"] .schedule-version-check button:hover,
+:root[data-theme="dark"] .export-flow-card button:hover,
+:root[data-theme="dark"] .rule-list button:hover {
+  background: var(--color-surface-hover);
+}
+
+:root[data-theme="dark"] .table-read-error,
+:root[data-theme="dark"] .table-read-error-cell,
+:root[data-theme="dark"] .conflict-page .table-read-error,
+:root[data-theme="dark"] .conflict-page .table-read-error-cell {
+  background: var(--color-danger-soft) !important;
+  color: var(--color-danger);
+}
+
+:root[data-theme="dark"] .matrix-cell-shift-overlay,
+:root[data-theme="dark"] .matrix-cell-shift-target,
+:root[data-theme="dark"] .selected-cell-inspector,
+:root[data-theme="dark"] .selected-cell-inspector.is-selected,
+:root[data-theme="dark"] .schedule-decision-toggle,
+:root[data-theme="dark"] .schedule-decision-drawer-heading,
+:root[data-theme="dark"] .publication-state-block,
+:root[data-theme="dark"] .publication-section-heading,
+:root[data-theme="dark"] .publication-delivery-detail {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .publication-state-block,
+:root[data-theme="dark"] .publication-summary-grid,
+:root[data-theme="dark"] .publication-delivery-list,
+:root[data-theme="dark"] .publication-delivery-row,
+:root[data-theme="dark"] .publication-preview,
+:root[data-theme="dark"] .publication-brief-section,
+:root[data-theme="dark"] .publication-delivery-section,
+:root[data-theme="dark"] .publication-history-section {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+}
+
+:root[data-theme="dark"] .publication-delivery-row.status-confirmed {
+  background: var(--color-success-soft);
+}
+
+/* Opaque theme surfaces need their own corners even when the light-theme
+   layout used a transparent divider. Keep clipping and scroll ownership intact. */
+:root[data-theme="dark"] .overview-execution-shell,
+:root[data-theme="dark"] .overview-execution-context,
+:root[data-theme="dark"] .overview-execution-issues,
+:root[data-theme="dark"] .overview-execution-history,
+:root[data-theme="dark"] .overview-execution-action,
+:root[data-theme="dark"] .selected-cell-section,
+:root[data-theme="dark"] .publication-state-block,
+:root[data-theme="dark"] .publication-section-heading,
+:root[data-theme="dark"] .publication-delivery-detail,
+:root[data-theme="dark"] .publication-brief-section,
+:root[data-theme="dark"] .publication-delivery-section,
+:root[data-theme="dark"] .publication-history-section,
+:root[data-theme="dark"] .publication-delivery-list,
+:root[data-theme="dark"] .schedule-generation-settings,
+:root[data-theme="dark"] .schedule-job-outcome-summary,
+:root[data-theme="dark"] .fairness-review-summary,
+:root[data-theme="dark"] .schedule-command-surface,
+:root[data-theme="dark"] .conflict-review-layout,
+:root[data-theme="dark"] .cycle-context-panel,
+:root[data-theme="dark"] .cycle-demand-secondary-panel,
+:root[data-theme="dark"] .cycle-prep-step,
+:root[data-theme="dark"] .schedule-support-card,
+:root[data-theme="dark"] .export-confirmation-panel,
+:root[data-theme="dark"] .display-preferences-panel,
+:root[data-theme="dark"] .staffing-policy-panel,
+:root[data-theme="dark"] .rule-list {
+  border-radius: var(--radius-lg);
+}
+
+:root[data-theme="dark"] .fairness-inspector-reasons span,
+:root[data-theme="dark"] .fairness-review-metrics span,
+:root[data-theme="dark"] .conflict-queue-meta span,
+:root[data-theme="dark"] .rule-card,
+:root[data-theme="dark"] .schedule-page .scorecard-template-note {
+  border-radius: var(--radius-md);
+}
+
+/* Give the summary's new surface breathing room around its rounded edge. */
+:root[data-theme="dark"] .fairness-review-summary {
+  padding: 12px;
+}
+
+:root[data-theme="dark"] .schedule-page .version-compare-context,
+:root[data-theme="dark"] .schedule-page .version-compare-summary div {
+  border-color: var(--color-border-soft);
+  background: var(--color-surface-inset);
+}
+
+:root[data-theme="dark"] .schedule-page .version-compare-context strong,
+:root[data-theme="dark"] .schedule-page .version-compare-summary strong {
+  color: var(--color-text);
+}
+
+:root[data-theme="dark"] .schedule-page .schedule-review-body .candidate-plan-detail {
+  background: transparent;
+}
+
+/* The reduced-transparency fallback must remain theme-safe as well. */
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme="dark"] .sidebar,
+  :root[data-theme="dark"] .content-shell,
+  :root[data-theme="dark"] .top-bar,
+  :root[data-theme="dark"] .page,
+  :root[data-theme="dark"] .panel,
+  :root[data-theme="dark"] .metric-card,
+  :root[data-theme="dark"] .export-stage,
+  :root[data-theme="dark"] .form-strip,
+  :root[data-theme="dark"] .glass-select-menu,
+  :root[data-theme="dark"] .glass-date-picker-menu,
+  :root[data-theme="dark"] .info-tip-content {
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    backdrop-filter: none;
+  }
+}
+
+/* Empty-state frames are the only dashed surfaces, so they need a slightly
+   stronger edge than a normal card border to stay readable in dark. */
+:root[data-theme="dark"] .overview-execution-shell.is-idle .overview-execution-conclusion,
+:root[data-theme="dark"] .duty-roster-start {
+  border-color: var(--color-border);
+}
+
+
+
+/* Settings workbench surfaces keep the same calm contrast in dark mode. */
+:root[data-theme="dark"] .settings-display-options .setting-block,
+:root[data-theme="dark"] .rule-template-workbench,
+:root[data-theme="dark"] .rule-priority-content {
+  background: var(--color-surface-inset);
+}
+
+:root[data-theme="dark"] .rule-card,
+:root[data-theme="dark"] .rule-template-option,
+:root[data-theme="dark"] .rule-draft-pill,
+:root[data-theme="dark"] .rule-chip,
+:root[data-theme="dark"] .rule-weight-options button.active {
+  background: var(--color-surface-raised);
+}
+
+:root[data-theme="dark"] .rule-priority-summary:hover,
+:root[data-theme="dark"] .rule-priority-summary:focus-visible,
+:root[data-theme="dark"] .rule-priority-layer.is-open .rule-priority-summary {
+  background: var(--color-surface-hover);
+}
+
+:root[data-theme="dark"] .rule-template-option.active {
+  background: var(--color-surface-selected);
+}
+
+:root[data-theme="dark"] .rule-card.muted {
+  background: var(--color-surface-inset);
+}

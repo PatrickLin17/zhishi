@@ -1,0 +1,68 @@
+name: Checks
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install renderer dependencies
+        run: npm.cmd ci
+
+      - name: Build renderer
+        run: npm.cmd run build
+
+      - name: Check renderer layout and styles
+        run: npm.cmd run check:renderer-layout
+
+      - name: Check navigation performance contracts
+        run: npm.cmd run check:navigation-performance
+
+      - name: Create Python environment
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Sidecar smoke
+        run: npm.cmd run check:sidecar
+
+      - name: API smoke
+        run: .\.venv\Scripts\python.exe scripts/api_smoke_test.py
+
+      - name: Scheduler rule constraints
+        run: .\.venv\Scripts\python.exe scripts/rule_constraints_check.py
+
+      - name: Unit tests
+        run: .\.venv\Scripts\python.exe -m unittest tests.test_import_boundaries tests.test_runtime_paths tests.test_settings_backups tests.test_schedule_view_summary tests.test_schedule_versions tests.test_schedule_publications tests.test_rule_templates tests.test_schedule_score_service tests.test_conflict_root_cause tests.test_fairness_ledger tests.test_attendance_exceptions tests.test_staffing_policy tests.test_solve_result_termination tests.test_scheduler_preprocessing
+
+      - name: Code health
+        run: .\.venv\Scripts\python.exe scripts/code_health_report.py --report tmp/code_health/ci.json

@@ -1,0 +1,243 @@
+{
+  "package_name": "排班算法手动测试数据",
+  "version": "4.0.0",
+  "common": {
+    "positions": [
+      {"name": "在线", "default_cpd": 100, "default_minimum_staff": 0, "use_forecast_capacity": false},
+      {"name": "跨境-热线", "default_cpd": 100, "default_minimum_staff": 0, "use_forecast_capacity": false}
+    ],
+    "shifts": [
+      {"code": "UAT-E8", "name": "早8", "start": "08:00", "end": "16:00", "night": false, "position": "", "color": "#70AD47"},
+      {"code": "UAT-E9", "name": "早9", "start": "09:00", "end": "17:00", "night": false, "position": "", "color": "#5B9BD5"},
+      {"code": "UAT-M13", "name": "中13", "start": "13:00", "end": "21:00", "night": false, "position": "", "color": "#F4B183"},
+      {"code": "UAT-L15", "name": "晚15", "start": "15:00", "end": "23:00", "night": true, "position": "", "color": "#00B0F0"}
+    ],
+    "staffing": [
+      {"position": "在线", "shift": "早8", "minimum": 0, "maximum": 0},
+      {"position": "在线", "shift": "早9", "minimum": 0, "maximum": 0},
+      {"position": "在线", "shift": "中13", "minimum": 0, "maximum": 0},
+      {"position": "在线", "shift": "晚15", "minimum": 0, "maximum": 0},
+      {"position": "跨境-热线", "shift": "早8", "minimum": 0, "maximum": 0},
+      {"position": "跨境-热线", "shift": "早9", "minimum": 0, "maximum": 0},
+      {"position": "跨境-热线", "shift": "中13", "minimum": 0, "maximum": 0},
+      {"position": "跨境-热线", "shift": "晚15", "minimum": 0, "maximum": 0}
+    ],
+    "employees": [
+      {"code": "UAT001", "name": "周谨言", "alias": "小谨", "position": "在线", "backup1": "跨境-热线"},
+      {"code": "UAT002", "name": "林安禾", "alias": "安禾", "position": "在线", "backup1": "跨境-热线"},
+      {"code": "UAT003", "name": "陈知远", "alias": "知远", "position": "在线"},
+      {"code": "UAT004", "name": "苏晚晴", "alias": "晚晴", "position": "在线"},
+      {"code": "UAT005", "name": "沈予安", "alias": "予安", "position": "在线"},
+      {"code": "UAT006", "name": "赵嘉宁", "alias": "嘉宁", "position": "在线"},
+      {"code": "UAT007", "name": "唐若舟", "alias": "若舟", "position": "在线"}
+    ],
+    "productivity_effective_from": "2026-09-01",
+    "rules": [
+      {"label": "H02 连续工作上限", "value": "启用，max_days=6"},
+      {"label": "H03 班次间隔", "value": "启用，min_hours=12"},
+      {"label": "H04 休息目标", "value": "启用，rest_days=2"},
+      {"label": "规则模板", "value": "平衡"}
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "01",
+      "folder": "02-正常覆盖",
+      "title": "正常：7 人完成稳定覆盖并保留合理休息",
+      "cycles": [{"key": "current", "name": "UAT01正常覆盖", "start": "2026-09-07", "end": "2026-09-27"}],
+      "staffing": [
+        {"position": "在线", "shift": "早8", "minimum": 3, "maximum": 3},
+        {"position": "在线", "shift": "早9", "minimum": 2, "maximum": 2}
+      ],
+      "requests": [{"cycle": "current", "employee": "UAT001", "date": "2026-09-08", "value": "休息"}],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "balanced", "position_scope": ["在线"]},
+      "expected": "21 天每天在线早8为3人、早9为2人，共105个工作班；7人均参与，每人每天最多一班，合理休息保留。",
+      "allowed_blank": "每天未安排的2人是正常休息，不是漏排。",
+      "expected_conflict": "不应出现强冲突；软解释只用于说明公平、休息或偏好妥协。",
+      "forbidden": "丢日期、丢员工、同日两班、周期外班次、无资格岗位或每天不足5人却无诊断。",
+      "assertion": "normal"
+    },
+    {
+      "id": "02",
+      "folder": "03-极端缺人",
+      "title": "缺人：首周仅 2 人连续覆盖 2 个名额",
+      "cycles": [{"key": "current", "name": "UAT02极端缺人", "start": "2026-09-28", "end": "2026-10-04"}],
+      "employee_delta": [
+        {"code": "UAT003", "name": "陈知远", "alias": "知远", "position": "在线", "status": "停用"},
+        {"code": "UAT004", "name": "苏晚晴", "alias": "晚晴", "position": "在线", "status": "停用"},
+        {"code": "UAT005", "name": "沈予安", "alias": "予安", "position": "在线", "status": "停用"},
+        {"code": "UAT006", "name": "赵嘉宁", "alias": "嘉宁", "position": "在线", "status": "停用"},
+        {"code": "UAT007", "name": "唐若舟", "alias": "若舟", "position": "在线", "status": "停用"}
+      ],
+      "staffing": [
+        {"position": "在线", "shift": "早8", "minimum": 2, "maximum": 2}
+      ],
+      "requests": [{"cycle": "current", "employee": "UAT001", "date": "2026-09-28", "value": "上班"}],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "balanced", "position_scope": ["在线"]},
+      "expected": "首周只有UAT001和UAT002可排，每天2人，共14个工作班；两人第7天连续工作各形成1条强冲突。结果是待人工处理草案，不是无风险班表。",
+      "allowed_blank": "停用人员全周期空白。",
+      "expected_conflict": "恰好2条H02连续工作上限强冲突，分别对应UAT001和UAT002。",
+      "forbidden": "不是14个工作班、不是2条H02强冲突、同一人同日两班、停用人员被排班或把草案说成无风险班表。",
+      "assertion": "shortage"
+    },
+    {
+      "id": "03",
+      "folder": "04-人员富余",
+      "title": "富余：7 人承接每天至少 2 个名额",
+      "cycles": [{"key": "current", "name": "UAT03人员富余", "start": "2026-10-19", "end": "2026-11-08"}],
+      "staffing": [{"position": "在线", "shift": "早8", "minimum": 2, "maximum": 4}],
+      "requests": [{"cycle": "current", "employee": "UAT002", "date": "2026-10-20", "value": "早8"}],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "cost_control", "position_scope": ["在线"]},
+      "expected": "21 天每天在线早8恰好2人，共42个工作班；7人均参与。",
+      "allowed_blank": "每天其余人员空白是正常富余休息。",
+      "expected_conflict": "不应出现强冲突。",
+      "forbidden": "任一天低于最低2人、超过最高4人，或无理由制造大量额外班次。",
+      "assertion": "surplus"
+    },
+    {
+      "id": "04",
+      "folder": "05-多岗位与Backup",
+      "title": "多岗位：2 名 Backup 轮流支援热线",
+      "cycles": [{"key": "current", "name": "UAT04多岗位Backup", "start": "2026-11-09", "end": "2026-11-29"}],
+      "staffing": [
+        {"position": "在线", "shift": "早8", "minimum": 2, "maximum": 4},
+        {"position": "跨境-热线", "shift": "早8", "minimum": 1, "maximum": 1}
+      ],
+      "requests": [{"cycle": "current", "employee": "UAT001", "date": "2026-11-10", "value": "早8"}],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "balanced", "position_scope": ["在线", "跨境-热线"]},
+      "expected": "每天在线早8为2人、跨境-热线早8为1人；在线共42班、热线21班。只有UAT001或UAT002能以Backup身份支援热线。",
+      "allowed_blank": "其余未排员工为正常休息。",
+      "expected_conflict": "不应出现无资格安排强冲突。",
+      "forbidden": "在线低于2人、热线不是1人、UAT003至UAT007被排到热线、同一人同日占两个岗位。",
+      "assertion": "backup"
+    },
+    {
+      "id": "05",
+      "folder": "06-入离职请假不可排",
+      "title": "人员边界：入职、离职、年假和不可排",
+      "cycles": [{"key": "current", "name": "UAT05人员边界", "start": "2026-11-30", "end": "2026-12-20"}],
+      "employee_delta": [
+        {"code": "UAT002", "name": "林安禾", "alias": "安禾", "position": "在线", "backup1": "跨境-热线", "hire_date": "2026-12-07"},
+        {"code": "UAT003", "name": "陈知远", "alias": "知远", "position": "在线", "leave_date": "2026-12-14"}
+      ],
+      "staffing": [{"position": "在线", "shift": "早8", "minimum": 4, "maximum": 4}],
+      "requests": [
+        {"cycle": "current", "employee": "UAT004", "date": "2026-12-09", "value": "年假"},
+        {"cycle": "current", "employee": "UAT005", "date": "2026-12-11", "value": "其他假期"}
+      ],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "balanced", "position_scope": ["在线"]},
+      "expected": "UAT002在12月7日前无班；UAT003从12月14日起无班；UAT004在12月9日年假、UAT005在12月11日不可排，均不得自动安排；其余员工补位。",
+      "allowed_blank": "上述边界造成的空白必须保留并可解释。",
+      "expected_conflict": "有足够替补，不应因四类边界产生强冲突。",
+      "forbidden": "入职前、离职日及之后、年假日或不可排日仍出现自动班次。",
+      "assertion": "eligibility"
+    },
+    {
+      "id": "06",
+      "folder": "07-个人需求竞争",
+      "title": "需求竞争：硬请假与两个普通早8希望",
+      "cycles": [{"key": "current", "name": "UAT06需求竞争", "start": "2026-12-21", "end": "2027-01-10"}],
+      "staffing": [
+        {"position": "在线", "shift": "早8", "minimum": 1, "maximum": 1},
+        {"position": "在线", "shift": "早9", "minimum": 3, "maximum": 4}
+      ],
+      "requests": [
+        {"cycle": "current", "employee": "UAT001", "date": "2026-12-21", "value": "年假"},
+        {"cycle": "current", "employee": "UAT002", "date": "2026-12-21", "value": "早8", "adopt": true},
+        {"cycle": "current", "employee": "UAT003", "date": "2026-12-21", "value": "早8", "adopt": true}
+      ],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "balanced", "position_scope": ["在线"]},
+      "expected": "12月21日UAT001年假必须空白；UAT002与UAT003竞争唯一早8，二者恰有一人获得，另一人改排早9并形成可解释的普通偏好妥协。",
+      "allowed_blank": "年假人员和普通希望未满足者可以空白或改排其他班次。",
+      "expected_conflict": "应出现普通偏好未满足的软解释；评分不能是唯一证据。",
+      "forbidden": "年假人员被排班、早8不是1人、把普通希望写成绝对保证。",
+      "assertion": "request_competition"
+    },
+    {
+      "id": "07",
+      "folder": "08-休息与班次间隔",
+      "title": "休息与间隔：晚15后不接次日早班",
+      "cycles": [{"key": "current", "name": "UAT07休息间隔", "start": "2027-01-11", "end": "2027-01-31"}],
+      "staffing": [
+        {"position": "在线", "shift": "早8", "minimum": 1, "maximum": 1},
+        {"position": "在线", "shift": "早9", "minimum": 1, "maximum": 1},
+        {"position": "在线", "shift": "中13", "minimum": 0, "maximum": 1},
+        {"position": "在线", "shift": "晚15", "minimum": 0, "maximum": 1}
+      ],
+      "locks": [{"cycle": "current", "date": "2027-01-11", "employee": "UAT001", "shift": "晚15", "reason": "验证晚班后12小时休息间隔"}],
+      "requests": [{"cycle": "current", "employee": "UAT001", "date": "2027-01-12", "value": "休息"}],
+      "settings": [{"label": "H03 班次间隔", "value": "启用，min_hours=12"}, {"label": "H02 连续工作上限", "value": "启用，max_days=6"}],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "balanced", "position_scope": ["在线"]},
+      "expected": "1月11日UAT001锁定晚15不变；其下班时间23:00，1月12日不得接早8或早9；满12小时后接中13允许；任何人连续工作不超过6天。",
+      "allowed_blank": "休息与间隔产生的空白正常。",
+      "expected_conflict": "锁定本身不应被当作错误；不应出现晚转早或连续7天强冲突。",
+      "forbidden": "覆盖锁定班、UAT001次日接早8/早9、连续7天无诊断。",
+      "assertion": "rest_interval"
+    },
+    {
+      "id": "08",
+      "folder": "09-预测产能与人数策略",
+      "title": "预测产能：每天从最低1人提升到至少3人",
+      "cycles": [{"key": "current", "name": "UAT08预测人数", "start": "2027-02-01", "end": "2027-02-21"}],
+      "position_overrides": [{"name": "在线", "use_forecast_capacity": true}],
+      "staffing": [{"position": "在线", "shift": "早9", "minimum": 1, "maximum": 5}],
+      "forecasts": [{"cycle": "current", "dates": "all", "hour": "09:00-17:00", "shift": "早9", "position": "在线", "volume": 220}],
+      "settings": [{"label": "人手策略", "value": "服务保障"}, {"label": "预测产能", "value": "启用"}, {"label": "在线默认CPD", "value": "100"}],
+      "requests": [{"cycle": "current", "employee": "UAT001", "date": "2027-02-02", "value": "上班"}],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": true, "staffing_strategy": "service_guarantee", "position_scope": ["在线"]},
+      "expected": "220流入量/100 CPD使每天需要3人；当前确定性结果每天3人，共63班。",
+      "allowed_blank": "每天其余4人休息合理。",
+      "expected_conflict": "不应出现强冲突。",
+      "forbidden": "低于预测所需3人、超过岗位上限5人、把服务保障模板与人手策略混为一项。",
+      "assertion": "forecast_staffing"
+    },
+    {
+      "id": "09",
+      "folder": "10-锁定班表与版本",
+      "title": "锁定与版本：既有晚15不得被覆盖",
+      "cycles": [{"key": "current", "name": "UAT09锁定版本", "start": "2027-02-22", "end": "2027-03-14"}],
+      "staffing": [
+        {"position": "在线", "shift": "早8", "minimum": 1, "maximum": 1},
+        {"position": "在线", "shift": "早9", "minimum": 1, "maximum": 1},
+        {"position": "在线", "shift": "晚15", "minimum": 1, "maximum": 1}
+      ],
+      "locks": [{"cycle": "current", "date": "2027-02-22", "employee": "UAT001", "shift": "晚15", "reason": "已确认人工晚班"}],
+      "requests": [{"cycle": "current", "employee": "UAT002", "date": "2027-02-23", "value": "休息"}],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "balanced", "position_scope": ["在线"]},
+      "expected": "2月22日UAT001仍为晚15且保持锁定；早8由其他员工承担；自动排班形成版本，版本快照与当前班表一致。",
+      "allowed_blank": "未排员工为空白。",
+      "expected_conflict": "不应出现锁定被覆盖的强冲突。",
+      "forbidden": "UAT001被改成早8或清空、一次运行没有版本、版本矩阵与当前班表不一致。",
+      "assertion": "lock_version"
+    },
+    {
+      "id": "10",
+      "folder": "11-跨周期连续工作",
+      "title": "跨周期：上期最后6天参与本期保护",
+      "cycles": [
+        {"key": "previous", "name": "UAT10上期", "start": "2027-03-15", "end": "2027-04-04"},
+        {"key": "current", "name": "UAT10本期", "start": "2027-04-05", "end": "2027-04-25"}
+      ],
+      "staffing": [
+        {"position": "在线", "shift": "早8", "minimum": 2, "maximum": 2},
+        {"position": "在线", "shift": "早9", "minimum": 1, "maximum": 1}
+      ],
+      "locks": [
+        {"cycle": "previous", "date": "2027-03-30", "employee": "UAT001", "shift": "早8", "reason": "上期连续工作1"},
+        {"cycle": "previous", "date": "2027-03-31", "employee": "UAT001", "shift": "早8", "reason": "上期连续工作2"},
+        {"cycle": "previous", "date": "2027-04-01", "employee": "UAT001", "shift": "早8", "reason": "上期连续工作3"},
+        {"cycle": "previous", "date": "2027-04-02", "employee": "UAT001", "shift": "早8", "reason": "上期连续工作4"},
+        {"cycle": "previous", "date": "2027-04-03", "employee": "UAT001", "shift": "早8", "reason": "上期连续工作5"},
+        {"cycle": "previous", "date": "2027-04-04", "employee": "UAT001", "shift": "早8", "reason": "上期连续工作6"}
+      ],
+      "requests": [{"cycle": "current", "employee": "UAT007", "date": "2027-04-06", "value": "早9"}],
+      "settings": [{"label": "H02 连续工作上限", "value": "启用，max_days=6"}],
+      "run": {"use_position_defaults": true, "use_forecast_capacity": false, "staffing_strategy": "balanced", "position_scope": ["在线"]},
+      "expected": "先正式发布上期锁定班表；本期4月5日UAT001不得再上班，2个早8和1个早9名额由其他员工承担；后续21天仍由7人公平参与。",
+      "allowed_blank": "UAT001在本期首日空白是跨周期硬保护结果。",
+      "expected_conflict": "不应因首日安排突破连续工作上限。",
+      "forbidden": "忽略上期正式发布把4月5日排给UAT001，或未发布上期就声称完成跨周期验证。",
+      "assertion": "cross_cycle"
+    }
+  ]
+}
