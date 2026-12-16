@@ -34,10 +34,8 @@ set "TEMP=%BUILD_TEMP%"
 set "TMP=%BUILD_TEMP%"
 
 call :stage "2/5  Checking Windows folder integrity..."
-rem Codex sandbox can label the workspace Low integrity, which makes Electron
-rem abort at startup with exit code -2147483645. Restore the normal level, but
-rem only when the label is actually wrong: propagating it over node_modules
-rem costs about 25 seconds on every launch.
+rem A Low integrity label can stop Electron at startup with exit code -2147483645.
+rem Skip the recursive update when the project already has a Medium label.
 icacls "%ROOT%." 2>nul | findstr /i /c:"Mandatory Label\Medium" >nul 2>nul
 if not errorlevel 1 goto integrity_ok
 call :stage "2/5  Restoring Windows integrity labels. This can take 30 seconds or longer. Please wait..."
@@ -69,7 +67,7 @@ if not errorlevel 1 (
     goto check_python
 )
 echo Development mode requires Python 3.11 or 3.12. Python 3.13+ is unsupported.
-echo For normal use, download the Windows x64 runtime ZIP from GitHub Releases.
+echo See README.md for the supported Windows development environment.
 pause
 exit /b 1
 
@@ -77,7 +75,7 @@ exit /b 1
 "%PYTHON_EXE%" -c "import sys; assert sys.version_info[:2] in ((3, 11), (3, 12))" >nul 2>nul
 if errorlevel 1 (
     echo The local .venv is missing, damaged, moved, or uses an unsupported Python version.
-    echo No environment or business data has been deleted. Use the runtime ZIP for normal use.
+    echo No environment or business data has been deleted.
     echo For development, rename .venv and recreate it with Python 3.11 or 3.12.
     pause
     exit /b 1
@@ -112,7 +110,7 @@ if errorlevel 1 (
 node -e "const [major,minor]=process.versions.node.split('.').map(Number); if (!(major === 24 || (major === 22 && minor >= 12))) process.exit(1)" >nul 2>nul
 if errorlevel 1 (
     echo Development mode requires Node.js 22.12+ in the 22 series, or Node.js 24.
-    echo For normal use, download the runtime ZIP. It includes the desktop runtime.
+    echo See README.md for the supported Node.js versions.
     pause
     exit /b 1
 )

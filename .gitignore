@@ -9,11 +9,16 @@ venv/
 env/
 
 # Local/runtime data
-data/*.db
-data/*.sqlite
-data/*.sqlite3
-*.db-journal
-*.sqlite-journal
+data/
+logs/
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*.db-*
+*.db3-*
+*.sqlite-*
+*.sqlite3-*
 
 # Generated build artifacts
 build/
@@ -40,17 +45,81 @@ app-dist/
 Thumbs.db
 Desktop.ini
 
-# Local AI collaboration instructions and settings
-.codex/
-.agents/
-.claude/
-.cursor/
-.gemini/
-AGENTS.md
-AGENTS.override.md
-CLAUDE.md
-GEMINI.md
+# Local configuration, credentials and working notes
+.*/
+!/.github/
+.envrc
+.npmrc
+.netrc
 .cursorrules
 .windsurfrules
-.github/copilot-instructions.md
-docs/CODEX_CHANGE_PLAYBOOK.md
+*.pem
+*.pfx
+*.p12
+*.key
+id_rsa
+id_ed25519
+credentials.json
+
+# Keep new working documents local until reviewed
+*.md
+*.mdx
+!/README.md
+!/THIRD_PARTY_NOTICES.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/CODE_OF_CONDUCT.md
+!/renderer/styles/README.md
+!/docs/ARCHITECTURE.md
+!/docs/RULE_SETTING_EVIDENCE_MATRIX.md
+!/docs/licenses/**
+!/public/licenses/**
+*计划*
+*截图*
+*验收记录*
+*备份*
+plans/
+screenshots/
+backup/
+backups/
+/docs/ui-references/
+/scripts/build_manual_schedule_test_package.mjs
+/scripts/render_manual_schedule_workbooks.py
+
+# Business exports, archives and private copies
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsb
+*.xlsm
+*.doc
+*.docx
+*.pdf
+*.bak
+*.dump
+*.bundle
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.exe
+*.msi
+*.dll
+
+# Keep screenshots and recordings local
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.ico
+*.tiff
+*.mp4
+*.webm
+*.mov
+!/assets/zhishi-logo.png
+!/assets/local-scheduler.ico

@@ -19,7 +19,7 @@
 
 ### 开发与构建
 
-开发环境还使用 Vite、TypeScript、PostCSS、Autoprefixer、concurrently、wait-on、React 插件和类型声明，版本及许可标识见 [package-lock.json](package-lock.json)。[Windows 构建依赖](requirements-build.txt)包括 [PyInstaller 及其打包例外](https://pyinstaller.org/en/stable/license.html) 和生成测试表格的 [xlwt](https://pypi.org/project/xlwt/1.3.0/)。[手动测试表格脚本](scripts/build_manual_schedule_test_package.mjs)另引用外部工具 `@oai/artifact-tool`，仓库不提供该工具或其授权。
+开发环境还使用 Vite、TypeScript、PostCSS、Autoprefixer、concurrently、wait-on、React 插件和类型声明，版本及许可标识见 [package-lock.json](package-lock.json)。[Windows 构建依赖](requirements-build.txt)包括 [PyInstaller 及其打包例外](https://pyinstaller.org/en/stable/license.html) 和生成测试表格的 [xlwt](https://pypi.org/project/xlwt/1.3.0/)。
 
 ## 产品设计参考与致谢
 

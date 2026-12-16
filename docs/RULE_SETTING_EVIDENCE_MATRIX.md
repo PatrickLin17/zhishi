@@ -1,6 +1,6 @@
 # 排班设置差异证据矩阵
 
-本矩阵是 Prompt 1 去重清单在 Prompt 3 的可执行覆盖索引。权威机器报告由以下命令生成：
+下表列出排班规则、对应的自动化检查及预期结果。运行以下命令生成检查报告。
 
 ```powershell
 .\.venv\Scripts\python scripts\rule_setting_differences_check.py --report tmp\rule_setting_differences\rule_setting_differences_report.json

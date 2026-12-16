@@ -281,7 +281,7 @@ P1-P10 的稳定入口和数据归口如下：
 - `GlassDatePicker` 的当前日历视图与已提交日期分离：1000 至 9999 年的年份输入/步进、月份选择和“回到今天”只改变查看位置；只有选中具体日期或清空才调用 `onChange`。保留现有日历键盘导航、Esc 关闭和触发按钮焦点恢复。
 
 - 人员名册、岗位配置、班次与岗位班次人力继续使用 `EditableGrid`；限定的密度与对齐样式由调用方 `people-data-table` 归属，不扩展到主班表。导入预检只在共用 `ImportPreflightDialog` 的六类问题明细使用 `ImportIssueTable` 和精确锁定的 `antd@6.6.8`：保留每个返回实例及原始行号，缺失字段显示“未提供”，分类、排序和每页 20 条只改变查看方式，不改变报告计数或导入许可。弹窗负责纵滚、表格负责横滚；报告首次展开按内容确定高度，分类切换保持该高度，原确认与取消链路不变。
-- 试点组件和依赖资源由 Vite 构建为本地文件，运行包沿既有 `app-dist/` 复制路径提供；`vite.config.ts` 汇总实际打入产物的依赖许可证为 `THIRD_PARTY_NOTICES.txt`，缺少许可证会使构建失败，单独保留的许可证位于 `public/licenses/`。员工运行不需要 CDN、账号、云服务或额外 Node/Python 环境。其他表格的组件库迁移仍需另行决定，未由此试点授权。
+- 导入预检组件和依赖资源由 Vite 构建为本地文件，运行包沿既有 `app-dist/` 复制路径提供；`vite.config.ts` 汇总实际打入产物的依赖许可证为 `THIRD_PARTY_NOTICES.txt`，缺少许可证会使构建失败，单独保留的许可证位于 `public/licenses/`。员工运行不需要 CDN、账号、云服务或额外 Node/Python 环境。
 
 ## 大改注意事项
 
@@ -326,7 +326,7 @@ Windows 构建使用仓库内的 `scripts/package_local_scheduler.py`。Vite 汇
 
 发布 Windows 成品前，核实实际装入的库、构建选项和对应源码，尤其是 [FFmpeg](https://ffmpeg.org/legal.html)、[COIN-OR](https://www.eclipse.org/legal/epl-2.0/) 和 [Eigen](https://www.mozilla.org/en-US/MPL/2.0/)。按条款提供对应版本的源码、补丁、构建说明及获取方式。许可文件检查不能验证二进制与源码是否匹配。
 
-运行仓库 Windows 构建工作流获取成品 ZIP、验收 JSON 与 SHA256，再由维护者将成品 ZIP、校验文件和必要的源码材料添加到 GitHub Release。README 的下载页只指向已发布附件，`Source code` 和 Code 下载 ZIP 不属于运行包。未经目标电脑验证，不宣称全 Windows/所有企业策略兼容。
+运行仓库 Windows 构建工作流获取成品 ZIP、验收 JSON 与 SHA256，再由维护者将成品 ZIP、校验文件和必要的源码材料添加到 GitHub Release。发布运行包后，README 应链接到已发布的附件。GitHub 自动生成的源码压缩包不包含 Windows 运行环境。未经目标电脑验证，不宣称全 Windows/所有企业策略兼容。
 
 提交到 `develop`/`main` 或发起 PR 时，`.github/workflows/checks.yml` 按同一口径运行渲染器构建、样式/布局与导航契约、单测子集、sidecar 与 API 冒烟、规则约束和代码健康；CI 证据只用于守门，不替代原生桌面验收。
 
@@ -396,7 +396,7 @@ npm.cmd start
 
 `scripts\rule_setting_differences_check.py` 是排班设置逐项差异证据入口；覆盖矩阵见 `docs\RULE_SETTING_EVIDENCE_MATRIX.md`。它只使用内存最小见证或新建临时 SQLite 数据库，在同一确定性条件下只改变一个变量，并把“基线、唯一改动、预期差异、实际差异、结论”写入 JSON。默认报告路径为 `tmp\rule_setting_differences\rule_setting_differences_report.json`，不得读取默认业务库，也不得只以接口成功或评分变化作为结论。
 
-`scripts\scheduling_audit_acceptance.py` 是大审计的长期总入口：按顺序运行规则逐项差异、14 天真实链路、规模与失败保护、桌面手动测试包四组证据，所有 SQLite 和报告都写入 `--work-dir`，不读取默认业务库。桌面包保持“一套通用基础 + 十组场景差量”；场景 02 的确定性边界固定为首周 14 个班、恰好 2 条 H02 连续工作强冲突，并明确标记为待人工处理草案。手动包检查先复制桌面正式包到临时目录，再执行预检、确认导入、真实 CP-SAT、冲突、版本、工作簿结构和哈希清单，不改写桌面原件。
+`scripts\scheduling_audit_acceptance.py` 是大审计的长期总入口：按顺序运行规则逐项差异、14 天真实链路、规模与失败保护、桌面手动测试包四组证据，所有 SQLite 和报告都写入 `--work-dir`，不读取默认业务库。手动测试需要单独准备测试包，仓库未附带该包。可用 `--manual-package` 指定目录。该包包含一套通用基础数据和十组场景差量；场景 02 的确定性边界固定为首周 14 个班、恰好 2 条 H02 连续工作强冲突，并明确标记为待人工处理草案。手动包检查先复制桌面正式包到临时目录，再执行预检、确认导入、真实 CP-SAT、冲突、版本、工作簿结构和哈希清单，不改写桌面原件。
 E2E options: report path tmp\e2e_real_schedule\e2e_report.json; use --refresh-fixtures to regenerate fixtures, --max-time-seconds 60 to tune solve time, and --work-dir to choose the temp DB/report directory.
 
 `scripts\cross_cycle_release_check.py` 只在 `--work-dir` 指定的临时目录创建 SQLite 数据库，串联上期正式发布、本期自动/人工/局部重排/候选、发布、发送、确认、发布后改动、撤回、重发和调班 preview/apply；重发时验证变化员工需要再次确认、未变化员工保留原确认事实。报告保存关键表前后快照与摘要，并验证过期或失败分支不改写当前班表、发布、交付、评分、欠休、公平账本或版本。
